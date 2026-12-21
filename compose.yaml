@@ -1,0 +1,138 @@
+# Local development stack (ADR 0018). Start everything with:  docker compose up -d --build
+# Database only:  docker compose up -d db
+# Needs a .env (see .env.example) and Google application default credentials on the host
+# (gcloud auth application-default login). Ingestion is a one-shot job:
+#   docker compose --profile ingest run --rm ingestion          (load data/raw into the database)
+#   docker compose --profile ingest run --rm ingestion python -m ingestion.fetch   (download first)
+# Shared by the services that call Vertex AI (api, agent, mcp, ingestion): the host's ADC file,
+# read-only, and the variable that points at it. Never copied into an image (ADR 0018).
+x-adc-env: &adc_env
+  DB_HOST: db
+  GOOGLE_APPLICATION_CREDENTIALS: /gcloud/adc.json
+x-adc-volume: &adc_volume
+  - type: bind
+    source: ${APPDATA:?APPDATA must point at the folder holding gcloud/application_default_credentials.json}/gcloud/application_default_credentials.json
+    target: /gcloud/adc.json
+    read_only: true
+
+services:
+  db:
+    build: ./db
+    # pg_textsearch has to be preloaded when the server starts.
+    command: postgres -c shared_preload_libraries=pg_textsearch
+    environment:
+      POSTGRES_DB: lifesci
+      POSTGRES_USER: lifesci
+      # Read from .env in this folder. Only this one value is passed in, not the whole file.
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env, see .env.example}"
+    ports:
+      # Bound to this computer only, so the database is not reachable from the network.
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lifesci -d lifesci"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+
+  mcp:
+    build: { context: ., dockerfile: deploy/docker/mcp.Dockerfile }
+    env_file: .env
+    environment:
+      <<: *adc_env
+      PORT: "8001"
+      # Accept this Host header; the MCP SDK's DNS-rebinding protection only knows localhost.
+      MCP_ALLOWED_HOSTS: mcp:8001
+    volumes: *adc_volume
+    depends_on:
+      db: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8001/healthz', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 15s
+    # Not published: only the agent reaches it, over the compose network.
+
+  agent:
+    build: { context: ., dockerfile: deploy/docker/agent.Dockerfile }
+    env_file: .env
+    environment:
+      <<: *adc_env
+      PORT: "8002"
+      MCP_URL: http://mcp:8001/mcp
+    volumes: *adc_volume
+    depends_on:
+      mcp: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8002/healthz', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 15s
+    # Not published: the agent has no authentication of its own.
+
+  api:
+    build: { context: ., dockerfile: deploy/docker/api.Dockerfile }
+    env_file: .env
+    environment:
+      <<: *adc_env
+      PORT: "8000"
+      # compose reads POSTGRES_PASSWORD from .env; env_file would not expand ${...} itself.
+      DATABASE_URL: postgresql://lifesci:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@db:5432/lifesci
+      AGENT_URL: http://agent:8002
+      # The local test identity of ADR 0005. Only here, never in an image.
+      API_LOCAL_IDENTITY: "1"
+      # Local development only: higher daily quotas than the code defaults (10 and 100).
+      API_USER_DAILY_LIMIT: "50"
+      API_GLOBAL_DAILY_LIMIT: "200"
+    volumes: *adc_volume
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      db: { condition: service_healthy }
+      agent: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/healthz', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 15s
+
+  ui:
+    build: { context: ., dockerfile: deploy/docker/ui.Dockerfile }
+    environment:
+      PORT: "7860"
+      API_URL: http://api:8000
+      UI_LOCAL_USER: ${UI_LOCAL_USER:-local-dev}
+    ports:
+      - "127.0.0.1:7860:7860"
+    depends_on:
+      api: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:7860/', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 15s
+
+  ingestion:
+    profiles: ["ingest"]
+    build: { context: ., dockerfile: deploy/docker/ingestion.Dockerfile }
+    env_file: .env
+    environment:
+      <<: *adc_env
+      DATABASE_URL: postgresql://lifesci:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@db:5432/lifesci
+    volumes:
+      - type: bind
+        source: ${APPDATA:?APPDATA must point at the folder holding gcloud/application_default_credentials.json}/gcloud/application_default_credentials.json
+        target: /gcloud/adc.json
+        read_only: true
+      - ./data/raw:/app/data/raw
+    depends_on:
+      db: { condition: service_healthy }
+
+volumes:
+  pgdata:

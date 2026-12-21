@@ -1,0 +1,25 @@
+# Build context for deploy/docker/*.Dockerfile (built from the repository root).
+# Secrets and credentials never enter an image.
+.env
+.env.*
+!.env.example
+*.key
+*credentials*.json
+application_default_credentials.json
+
+# Local environments, data and caches
+.venv
+.git
+data/raw
+data/cache
+**/__pycache__
+**/*.pyc
+.mypy_cache
+.ruff_cache
+.pytest_cache
+.vscode
+evals/results
+evals/reports
+docs/**/*.pdf
+terraform.tfstate*
+.terraform

@@ -1,0 +1,137 @@
+"""Checks on the container files (ADR 0018). Plain text checks: no Docker, no YAML library."""
+
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+DOCKER = ROOT / "deploy" / "docker"
+SERVICES = ("api", "ui", "agent", "mcp", "ingestion")
+ADC_SERVICES = {"api", "agent", "mcp", "ingestion"}
+
+
+def dockerfile(name: str) -> str:
+    return (DOCKER / f"{name}.Dockerfile").read_text(encoding="utf-8")
+
+
+def compose_services() -> dict[str, str]:
+    """The text of each top-level service in compose.yaml."""
+    text = (ROOT / "compose.yaml").read_text(encoding="utf-8")
+    body = text.split("\nservices:\n", 1)[1].split("\nvolumes:\n", 1)[0]
+    parts = re.split(r"\n  (?=[a-z]+:\n)", "\n" + body)
+    return {p.split(":", 1)[0].strip(): p for p in parts if p.strip()}
+
+
+def test_every_service_has_a_two_stage_uv_dockerfile() -> None:
+    for name in SERVICES:
+        text = dockerfile(name)
+        assert "FROM python:3.12-slim AS runtime" in text, name
+        assert re.search(r"uv sync --frozen --no-dev --package \S+", text), name
+        assert "ghcr.io/astral-sh/uv:" in text, name
+
+
+def test_images_run_as_a_non_root_user() -> None:
+    for name in SERVICES:
+        text = dockerfile(name)
+        assert "USER app" in text and text.index("USER app") > text.index(
+            "AS runtime"
+        ), name
+
+
+def test_images_hold_no_credentials_and_no_test_identity() -> None:
+    for name in SERVICES:
+        text = dockerfile(name).lower()
+        for forbidden in (
+            "api_local_identity",
+            "adc.json",
+            "credentials",
+            "api_key",
+            "copy .env",
+        ):
+            assert forbidden not in text, (name, forbidden)
+
+
+def test_ports_come_from_the_port_variable() -> None:
+    for name in ("api", "ui", "agent", "mcp"):
+        text = dockerfile(name)
+        assert re.search(r"PORT_VAR=\w+_PORT", text) and "PORT=" in text, name
+        assert re.search(r"\w+_HOST=0\.0\.0\.0", text), name
+    entry = (DOCKER / "entrypoint.sh").read_text(encoding="utf-8")
+    assert '"${PORT_VAR}=${PORT:-}"' in entry and "exec" in entry
+    assert "\r" not in entry
+
+
+def test_dockerignore_keeps_secrets_and_bulk_out_of_the_context() -> None:
+    lines = set((ROOT / ".dockerignore").read_text(encoding="utf-8").split())
+    for wanted in (
+        ".env",
+        ".venv",
+        "data/raw",
+        ".git",
+        "**/__pycache__",
+        ".mypy_cache",
+    ):
+        assert wanted in lines, wanted
+    assert "*credentials*.json" in lines
+
+
+def test_compose_mounts_adc_read_only_only_where_allowed() -> None:
+    services = compose_services()
+    for name, text in services.items():
+        # agent and api reuse the mount and environment that mcp defines (YAML anchors from the x-adc-* blocks)
+        has_adc = "/gcloud/adc.json" in text or "*adc_volume" in text
+        assert has_adc == (name in ADC_SERVICES), name
+        if has_adc:
+            assert "GOOGLE_APPLICATION_CREDENTIALS" in text or "*adc_env" in text, name
+    head = (
+        (ROOT / "compose.yaml").read_text(encoding="utf-8").split("\nservices:\n", 1)[0]
+    )
+    assert "read_only: true" in head and "/gcloud/adc.json" in head  # the shared mount
+    assert "read_only: true" in services["ingestion"]
+    assert "MCP_ALLOWED_HOSTS: mcp:8001" in services["mcp"]
+    assert "db" not in ADC_SERVICES and "ui" not in ADC_SERVICES
+
+
+def test_test_identity_is_set_only_for_the_api_in_compose() -> None:
+    services = compose_services()
+    holders = [n for n, t in services.items() if "API_LOCAL_IDENTITY" in t]
+    assert holders == ["api"]
+
+
+def test_compose_wires_services_by_name_with_health_ordering() -> None:
+    s = compose_services()
+    assert "http://mcp:8001/mcp" in s["agent"] and "http://agent:8002" in s["api"]
+    assert "@db:5432/" in s["api"] and "http://api:8000" in s["ui"]
+    for service, needs in {
+        "mcp": "db",
+        "agent": "mcp",
+        "api": "agent",
+        "ui": "api",
+    }.items():
+        assert f"{needs}: {{ condition: service_healthy }}" in s[service], service
+        assert "healthcheck:" in s[service], service
+    assert 'profiles: ["ingest"]' in s["ingestion"]
+
+
+def test_only_the_ui_and_api_are_published_and_only_on_localhost() -> None:
+    ports = re.findall(
+        r'- "([^"]+:\d+:\d+)"', (ROOT / "compose.yaml").read_text(encoding="utf-8")
+    )
+    assert sorted(p for p in ports if p.startswith("127.0.0.1:")) == sorted(ports)
+    published = {p.split(":")[1] for p in ports}
+    assert published == {"5432", "8000", "7860"}
+
+
+def test_gitattributes_keeps_container_files_lf() -> None:
+    text = (ROOT / ".gitattributes").read_text(encoding="utf-8")
+    for rule in ("*.sh text eol=lf", "*.Dockerfile text eol=lf"):
+        assert rule in text
+
+
+def test_raised_local_quotas_are_set_in_compose_for_the_api_only() -> None:
+    services = compose_services()
+    holders = [n for n, t in services.items() if "API_USER_DAILY_LIMIT" in t]
+    assert holders == ["api"]
+    assert 'API_USER_DAILY_LIMIT: "50"' in services["api"]
+    assert 'API_GLOBAL_DAILY_LIMIT: "200"' in services["api"]
+    for name in SERVICES:  # never baked into an image
+        assert "DAILY_LIMIT" not in dockerfile(name)

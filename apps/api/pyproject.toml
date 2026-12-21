@@ -1,0 +1,29 @@
+[project]
+name = "api"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Tapas Roy", email = "82912115+Roy-Tapas@users.noreply.github.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "core",
+    "fastapi>=0.168.3",
+    "httpx>=0.29.0",
+    "psycopg-pool>=3.3.4",
+    "psycopg[binary]>=3.3.10",
+    "python-dotenv>=1.2.4",
+    "sse-starlette>=4.0.1",
+    "uvicorn>=0.58.0",
+]
+
+[project.scripts]
+api = "api.app:main"
+
+[build-system]
+requires = ["uv_build>=0.13.15,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.sources]
+core = { workspace = true }

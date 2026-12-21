@@ -1,0 +1,48 @@
+[project]
+name = "lifesci-research"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = []
+
+[tool.uv.workspace]
+members = [
+    "apps/api",
+    "apps/ui",
+    "services/mcp",
+    "services/agent",
+    "packages/core",
+    "packages/retrieval",
+    "ingestion",
+    "evals",
+]
+
+[tool.uv.sources]
+core = { workspace = true }
+ingestion = { workspace = true }
+evals = { workspace = true }
+retrieval = { workspace = true }
+lifesci-agent = { workspace = true }
+lifesci-mcp = { workspace = true }
+api = { workspace = true }
+ui = { workspace = true }
+
+[dependency-groups]
+dev = [
+    "core",
+    "evals",
+    "ingestion",
+    "retrieval",
+    "lifesci-agent",
+    "lifesci-mcp",
+    "api",
+    "ui",
+    "mypy>=2.4.1",
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+    "ruff>=0.17.7",
+    "anthropic>=2.23.0",
+    "lxml-stubs>=0.5.1",
+]
+
+[tool.mypy]
+files = ["ingestion/src", "ingestion/tests", "evals", "packages", "apps/api", "apps/ui", "services/agent", "services/mcp", "scripts/mcp_demo.py", "scripts/run_agent_golden.py", "scripts/run_api_e2e.py"]

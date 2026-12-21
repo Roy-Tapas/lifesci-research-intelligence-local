@@ -1,0 +1,26 @@
+[project]
+name = "lifesci-mcp"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Tapas Roy", email = "82912115+Roy-Tapas@users.noreply.github.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "core",
+    "mcp>=2",
+    "retrieval",
+    "uvicorn>=0.58.0",
+]
+
+[project.scripts]
+lifesci-mcp = "lifesci_mcp:main"
+
+[build-system]
+requires = ["uv_build>=0.13.15,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.sources]
+core = { workspace = true }
+retrieval = { workspace = true }

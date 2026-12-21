@@ -1,0 +1,15 @@
+# SQL migrations are hashed by the migration runner: keep them LF on every platform.
+*.sql text eol=lf
+# Source and data files stay LF in the working tree too.
+*.py text eol=lf
+*.toml text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.jsonl text eol=lf
+*.yaml text eol=lf
+*.csv text eol=lf
+# Container files run on Linux: LF only.
+*.sh text eol=lf
+*.Dockerfile text eol=lf
+Dockerfile text eol=lf
+.dockerignore text eol=lf

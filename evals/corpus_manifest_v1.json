@@ -1,0 +1,2399 @@
+{
+  "manifest_version": 1,
+  "created": "2026-12-15",
+  "selection_rule": "50 papers selected from evals/candidates.csv: the per-year sample from ingestion.discover plus the targeted RCT and landmark-trial searches from ingestion.topup. Eligible: has a PMCID and Europe PMC license 'cc by' or 'cc0'. Target mix: 15 randomised controlled trials, 10 systematic reviews or meta-analyses, 10 cardiovascular or renal outcome studies, 10 safety or adverse-event studies, 5 mechanism studies. Study type was judged by hand from title and pub_types only, without reading full text, and each paper has one type: a meta-analysis or trial analysis whose main topic is cardiovascular/renal outcomes or safety is counted under that topic. RCT includes primary reports, extensions, substudies and secondary or post hoc analyses of randomised trials. Within a type, papers from LEADER, SUSTAIN, STEP, SURPASS and SELECT were preferred, then spread across years 2015-2026 and topics. Rejection reasons for eligible papers are broad categories derived from pub_types.",
+  "documents": [
+    {
+      "pmcid": "PMC4540491",
+      "doi": "10.1371/journal.pone.0135854",
+      "title": "A Comparison of the Effects of the GLP-1 Analogue Liraglutide and Insulin Glargine on Endothelial Function and Metabolic Parameters: A Randomized, Controlled Trial Sapporo Athero-Incretin Study 2 (SAIS2).",
+      "year": 2015,
+      "license": "cc by",
+      "study_type": "randomised_controlled_trial",
+      "license_spot_checked": false
+    },
+    {
+      "pmcid": "PMC4705137",
+      "doi": "10.1007/s00125-015-3795-1",
+      "title": "Efficacy and safety of once-weekly GLP-1 receptor agonist albiglutide (HARMONY 2): 52 week primary endpoint results from a randomised, placebo-controlled trial in patients with type 2 diabetes mellitus inadequately controlled with diet and exercise.",
+      "year": 2016,
+      "license": "cc by",
+      "study_type": "randomised_controlled_trial",
+      "license_spot_checked": false
+    },
+    {
+      "pmcid": "PMC5491562",
+      "doi": "10.1007/s00125-017-4289-0",
+      "title": "Effects of semaglutide on beta cell function and glycaemic control in participants with type 2 diabetes: a randomised, double-blind, placebo-controlled trial.",
+      "year": 2017,
+      "license": "cc by",
+      "study_type": "randomised_controlled_trial",
+      "license_spot_checked": false
+    },
+    {
+      "pmcid": "PMC5991220",
+      "doi": "10.1210/jc.2018-00070",
+      "title": "Semaglutide Added to Basal Insulin in Type 2 Diabetes (SUSTAIN 5): A Randomized, Controlled Trial.",
+      "year": 2018,
+      "license": "cc by",
+      "study_type": "randomised_controlled_trial",
+      "license_spot_checked": true
+    },
+    {
+      "pmcid": "PMC6615254",
+      "doi": "10.1186/s12933-019-0890-5",
+      "title": "A double-blind, placebo-controlled, randomised trial to assess the effect of liraglutide on ectopic fat accumulation in South Asian type 2 diabetes patients.",
+      "year": 2019,
+      "license": "cc by",
+      "study_type": "randomised_controlled_trial",
+      "license_spot_checked": false
+    },
+    {
+      "pmcid": "PMC6997246",
+      "doi": "10.1007/s00125-019-05065-8",
+      "title": "Effects of once-weekly semaglutide vs once-daily canagliflozin on body composition in type 2 diabetes: a substudy of the SUSTAIN 8 randomised controlled clinical trial.",
+      "year": 2020,
+      "license": "cc by",
+      "study_type": "randomised_controlled_trial",
+      "license_spot_checked": false
+    },
+    {
+      "pmcid": "PMC8669791",
+      "doi": "10.3389/fendo.2021.790405",
+      "title": "Effect of 26 Weeks of Liraglutide Treatment on Coronary Artery Inflammation in Type 2 Diabetes Quantified by [&lt;sup&gt;64&lt;/sup&gt;Cu]Cu-DOTATATE PET/CT: Results from the LIRAFLAME Trial.",
+      "year": 2021,
+      "license": "cc by",
+      "study_type": "randomised_controlled_trial",
+      "license_spot_checked": false
+    },
+    {
+      "pmcid": "PMC9542252",
+      "doi": "10.1111/dom.14725",
+      "title": "Weight regain and cardiometabolic effects after withdrawal of semaglutide: The STEP 1 trial extension.",
+      "year": 2022,
+      "license": "cc by",
+      "study_type": "randomised_controlled_trial",
+      "license_spot_checked": false
+    },
+    {
+      "pmcid": "PMC9556320",
+      "doi": "10.1038/s41591-022-02026-4",
+      "title": "Two-year effects of semaglutide in adults with overweight or obesity: the STEP 5 trial.",
+      "year": 2022,
+      "license": "cc by",
+      "study_type": "randomised_controlled_trial",
+      "license_spot_checked": false
+    },
+    {
+      "pmcid": "PMC10372755",
+      "doi": "10.1001/jamasurg.2023.2930",
+      "title": "Safety and Efficacy of Liraglutide, 3.0 mg, Once Daily vs Placebo in Patients With Poor Weight Loss Following Metabolic Surgery: The BARI-OPTIMISE Randomized Clinical Trial.",
+      "year": 2023,
+      "license": "cc by",
+      "study_type": "randomised_controlled_trial",
+      "license_spot_checked": false
+    },
+    {
+      "pmcid": "PMC10667099",
+      "doi": "10.1038/s41591-023-02597-w",
+      "title": "Tirzepatide after intensive lifestyle intervention in adults with overweight or obesity: the SURMOUNT-3 phase 3 trial.",
+      "year": 2023,
+      "license": "cc by",
+      "study_type": "randomised_controlled_trial",
+      "license_spot_checked": true
+    },
+    {
+      "pmcid": "PMC10844353",
+      "doi": "10.1007/s00125-023-06053-9",
+      "title": "Dose-response effects on HbA&lt;sub&gt;1c&lt;/sub&gt; and bodyweight reduction of survodutide, a dual glucagon/GLP-1 receptor agonist, compared with placebo and open-label semaglutide in people with type 2 diabetes: a randomised clinical trial.",
+      "year": 2024,
+      "license": "cc by",
+      "study_type": "randomised_controlled_trial",
+      "license_spot_checked": false
+    },
+    {
+      "pmcid": "PMC11271387",
+      "doi": "10.1038/s41591-024-02996-7",
+      "title": "Long-term weight loss effects of semaglutide in obesity without diabetes in the SELECT trial.",
+      "year": 2024,
+      "license": "cc by",
+      "study_type": "randomised_controlled_trial",
+      "license_spot_checked": false
+    },
+    {
+      "pmcid": "PMC12559773",
+      "doi": "10.1002/oby.70011",
+      "title": "Tirzepatide Associated With Improved Health-Related Quality of Life in Adults With Obesity or Overweight in SURMOUNT-4.",
+      "year": 2025,
+      "license": "cc by",
+      "study_type": "randomised_controlled_trial",
+      "license_spot_checked": false
+    },
+    {
+      "pmcid": "PMC13458421",
+      "doi": "10.1111/liv.70837",
+      "title": "Liver Fat Changes in Patients With Type 2 Diabetes by Presence of Genetic Hepatic Steatosis: A Post Hoc Analysis of SURPASS-3 MRI.",
+      "year": 2026,
+      "license": "cc by",
+      "study_type": "randomised_controlled_trial",
+      "license_spot_checked": false
+    },
+    {
+      "pmcid": "PMC4487255",
+      "doi": "10.1371/journal.pone.0126769",
+      "title": "The Effect of Glucagon-Like Peptide 1 Receptor Agonists on Weight Loss in Type 2 Diabetes: A Systematic Review and Mixed Treatment Comparison Meta-Analysis.",
+      "year": 2015,
+      "license": "cc by",
+      "study_type": "systematic_review_meta_analysis",
+      "license_spot_checked": true
+    },
+    {
+      "pmcid": "PMC4705511",
+      "doi": "10.1038/srep18904",
+      "title": "Efficacy and safety of dulaglutide in patients with type 2 diabetes: a meta-analysis and systematic review.",
+      "year": 2016,
+      "license": "cc by",
+      "study_type": "systematic_review_meta_analysis",
+      "license_spot_checked": false
+    },
+    {
+      "pmcid": "PMC5013324",
+      "doi": "10.1038/srep32714",
+      "title": "The efficacy and safety of liraglutide added to metformin in patients with diabetes: a meta-analysis of randomized controlled trials.",
+      "year": 2016,
+      "license": "cc by",
+      "study_type": "systematic_review_meta_analysis",
+      "license_spot_checked": false
+    },
+    {
+      "pmcid": "PMC5994433",
+      "doi": "10.3389/fphar.2018.00576",
+      "title": "Efficacy and Safety of Once-Weekly Semaglutide for the Treatment of Type 2 Diabetes: A Systematic Review and Meta-Analysis of Randomized Controlled Trials.",
+      "year": 2018,
+      "license": "cc by",
+      "study_type": "systematic_review_meta_analysis",
+      "license_spot_checked": false
+    },
+    {
+      "pmcid": "PMC8604595",
+      "doi": "10.1155/2021/8936865",
+      "title": "GLP-1 Receptor Agonist Effects on Lipid and Liver Profiles in Patients with Nonalcoholic Fatty Liver Disease: Systematic Review and Meta-Analysis.",
+      "year": 2021,
+      "license": "cc by",
+      "study_type": "systematic_review_meta_analysis",
+      "license_spot_checked": false
+    },
+    {
+      "pmcid": "PMC9112245",
+      "doi": "10.1007/s00125-022-05715-4",
+      "title": "Management of type 2 diabetes with the dual GIP/GLP-1 receptor agonist tirzepatide: a systematic review and meta-analysis.",
+      "year": 2022,
+      "license": "cc by",
+      "study_type": "systematic_review_meta_analysis",
+      "license_spot_checked": false
+    },
+    {
+      "pmcid": "PMC10446893",
+      "doi": "10.3389/fendo.2023.1230206",
+      "title": "The effects of subcutaneous Tirzepatide on obesity and overweight: a systematic review and meta-regression analysis of randomized controlled trials.",
+      "year": 2023,
+      "license": "cc by",
+      "study_type": "systematic_review_meta_analysis",
+      "license_spot_checked": false
+    },
+    {
+      "pmcid": "PMC10493284",
+      "doi": "10.3389/fendo.2023.1244432",
+      "title": "Comparison of the efficacy and safety of 10 glucagon-like peptide-1 receptor agonists as add-on to metformin in patients with type 2 diabetes: a systematic review.",
+      "year": 2023,
+      "license": "cc by",
+      "study_type": "systematic_review_meta_analysis",
+      "license_spot_checked": false
+    },
+    {
+      "pmcid": "PMC12513976",
+      "doi": "10.1007/s00423-025-03831-4",
+      "title": "GLP-1 receptor agonists as an adjunct to bariatric surgery for weight loss and metabolic outcome improvement: a systematic review and meta-analysis.",
+      "year": 2025,
+      "license": "cc by",
+      "study_type": "systematic_review_meta_analysis",
+      "license_spot_checked": false
+    },
+    {
+      "pmcid": "PMC13564392",
+      "doi": "10.7717/peerj.21713",
+      "title": "Weight regain following discontinuation of glucagon-like peptide-1 receptor agonists in adults who are overweight or obese: a systematic review and meta-analysis.",
+      "year": 2026,
+      "license": "cc by",
+      "study_type": "systematic_review_meta_analysis",
+      "license_spot_checked": true
+    },
+    {
+      "pmcid": "PMC6551895",
+      "doi": "10.1186/s12933-019-0871-8",
+      "title": "Cardiovascular risk reduction with once-weekly semaglutide in subjects with type 2 diabetes: a post hoc analysis of gender, age, and baseline CV risk profile in the SUSTAIN 6 trial.",
+      "year": 2019,
+      "license": "cc by",
+      "study_type": "cardiovascular_renal_outcome",
+      "license_spot_checked": false
+    },
+    {
+      "pmcid": "PMC8201994",
+      "doi": "10.3389/fmed.2021.662775",
+      "title": "Evaluation of Consistency of Treatment Response Across Regions-the LEADER Trial in Relation to the ICH E17 Guideline.",
+      "year": 2021,
+      "license": "cc by",
+      "study_type": "cardiovascular_renal_outcome",
+      "license_spot_checked": true
+    },
+    {
+      "pmcid": "PMC8860212",
+      "doi": "10.1161/circulationaha.121.055459",
+      "title": "Effect of the Glucagon-Like Peptide-1 Receptor Agonists Semaglutide and Liraglutide on Kidney Outcomes in Patients With Type 2 Diabetes: Pooled Analysis of SUSTAIN 6 and LEADER.",
+      "year": 2022,
+      "license": "cc by",
+      "study_type": "cardiovascular_renal_outcome",
+      "license_spot_checked": false
+    },
+    {
+      "pmcid": "PMC9097124",
+      "doi": "10.1186/s12902-022-01036-0",
+      "title": "Glucagon-like peptide-1 (GLP-1) receptor agonists and cardiovascular events in patients with type 2 diabetes mellitus: a meta-analysis of double-blind, randomized, placebo-controlled clinical trials.",
+      "year": 2022,
+      "license": "cc by",
+      "study_type": "cardiovascular_renal_outcome",
+      "license_spot_checked": false
+    },
+    {
+      "pmcid": "PMC10463803",
+      "doi": "10.1186/s12933-023-01949-7",
+      "title": "Effect of semaglutide on major adverse cardiovascular events by baseline kidney parameters in participants with type 2 diabetes and at high risk of cardiovascular disease: SUSTAIN 6 and PIONEER 6 post hoc pooled analysis.",
+      "year": 2023,
+      "license": "cc by",
+      "study_type": "cardiovascular_renal_outcome",
+      "license_spot_checked": false
+    },
+    {
+      "pmcid": "PMC11271413",
+      "doi": "10.1038/s41591-024-03015-5",
+      "title": "Long-term kidney outcomes of semaglutide in obesity and cardiovascular disease in the SELECT trial.",
+      "year": 2024,
+      "license": "cc by",
+      "study_type": "cardiovascular_renal_outcome",
+      "license_spot_checked": true
+    },
+    {
+      "pmcid": "PMC11485243",
+      "doi": "10.1038/s41591-024-03133-0",
+      "title": "Effects of semaglutide with and without concomitant SGLT2 inhibitor use in participants with type 2 diabetes and chronic kidney disease in the FLOW trial.",
+      "year": 2024,
+      "license": "cc by",
+      "study_type": "cardiovascular_renal_outcome",
+      "license_spot_checked": false
+    },
+    {
+      "pmcid": "PMC12374271",
+      "doi": "10.1186/s12933-025-02866-7",
+      "title": "Impact of changes in conventional risk factors induced by once-weekly GLP-1 receptor agonist exenatide on cardiovascular outcomes: an EXSCEL post hoc analysis.",
+      "year": 2025,
+      "license": "cc by",
+      "study_type": "cardiovascular_renal_outcome",
+      "license_spot_checked": false
+    },
+    {
+      "pmcid": "PMC12751512",
+      "doi": "10.1186/s12933-025-03007-w",
+      "title": "Temporal and subgroup disparities in mediation effects on cardiovascular outcomes with liraglutide and semaglutide: a post-hoc analysis of LEADER and SUSTAIN-6 trials.",
+      "year": 2025,
+      "license": "cc by",
+      "study_type": "cardiovascular_renal_outcome",
+      "license_spot_checked": false
+    },
+    {
+      "pmcid": "PMC13789446",
+      "doi": "10.1093/eurheartj/ehag524",
+      "title": "Semaglutide and cardiovascular risk reduction: a mediation analysis of the SELECT trial.",
+      "year": 2026,
+      "license": "cc by",
+      "study_type": "cardiovascular_renal_outcome",
+      "license_spot_checked": false
+    },
+    {
+      "pmcid": "PMC6664552",
+      "doi": "10.1155/2019/1534365",
+      "title": "Risk of Malignant Neoplasia with Glucagon-Like Peptide-1 Receptor Agonist Treatment in Patients with Type 2 Diabetes: A Meta-Analysis.",
+      "year": 2019,
+      "license": "cc by",
+      "study_type": "safety_adverse_event",
+      "license_spot_checked": true
+    },
+    {
+      "pmcid": "PMC8660716",
+      "doi": "10.1007/s00125-021-05556-7",
+      "title": "A higher non-severe hypoglycaemia rate is associated with an increased risk of subsequent severe hypoglycaemia and major adverse cardiovascular events in individuals with type 2 diabetes in the LEADER study.",
+      "year": 2022,
+      "license": "cc by",
+      "study_type": "safety_adverse_event",
+      "license_spot_checked": false
+    },
+    {
+      "pmcid": "PMC9309474",
+      "doi": "10.3389/fendo.2022.927859",
+      "title": "Use of GLP-1 Receptor Agonists and Occurrence of Thyroid Disorders: a Meta-Analysis of Randomized Controlled Trials.",
+      "year": 2022,
+      "license": "cc by",
+      "study_type": "safety_adverse_event",
+      "license_spot_checked": false
+    },
+    {
+      "pmcid": "PMC11200146",
+      "doi": "10.1001/jamanetworkopen.2024.16775",
+      "title": "Bone Health After Exercise Alone, GLP-1 Receptor Agonist Treatment, or Combination Treatment: A Secondary Analysis of a Randomized Clinical Trial.",
+      "year": 2024,
+      "license": "cc by",
+      "study_type": "safety_adverse_event",
+      "license_spot_checked": false
+    },
+    {
+      "pmcid": "PMC12436105",
+      "doi": "10.3389/fendo.2025.1627947",
+      "title": "Counterregulatory response to hypoglycemia during a hypoglycemic clamp in people with type 2 diabetes treated with tirzepatide.",
+      "year": 2025,
+      "license": "cc by",
+      "study_type": "safety_adverse_event",
+      "license_spot_checked": false
+    },
+    {
+      "pmcid": "PMC12530271",
+      "doi": "10.7759/cureus.92454",
+      "title": "Hair Loss Associated With Glucagon-Like Peptide-1 (GLP-1) Receptor Agonist Use: A Systematic Review.",
+      "year": 2025,
+      "license": "cc by",
+      "study_type": "safety_adverse_event",
+      "license_spot_checked": false
+    },
+    {
+      "pmcid": "PMC12666770",
+      "doi": "10.1530/edm-25-0081",
+      "title": "Subocclusive ileus following off-label high-dose semaglutide use.",
+      "year": 2025,
+      "license": "cc by",
+      "study_type": "safety_adverse_event",
+      "license_spot_checked": true
+    },
+    {
+      "pmcid": "PMC13518088",
+      "doi": "10.1093/ndt/gfag036",
+      "title": "Effect of semaglutide on COVID-19 and other infections: an analysis from the FLOW randomized clinical trial.",
+      "year": 2026,
+      "license": "cc by",
+      "study_type": "safety_adverse_event",
+      "license_spot_checked": false
+    },
+    {
+      "pmcid": "PMC13707166",
+      "doi": "10.3390/medsci14060652",
+      "title": "Cutaneous Adverse Events Associated with Semaglutide, Liraglutide and Tirzepatide: A Systematic Review.",
+      "year": 2026,
+      "license": "cc by",
+      "study_type": "safety_adverse_event",
+      "license_spot_checked": false
+    },
+    {
+      "pmcid": "PMC13771192",
+      "doi": "10.1002/osp4.70205",
+      "title": "Ocular Safety of GLP-1 Receptor Agonists: A Comprehensive Review.",
+      "year": 2026,
+      "license": "cc by",
+      "study_type": "safety_adverse_event",
+      "license_spot_checked": false
+    },
+    {
+      "pmcid": "PMC4444207",
+      "doi": "10.1371/journal.pone.0126119",
+      "title": "Liraglutide improves hypertension and metabolic perturbation in a rat model of polycystic ovarian syndrome.",
+      "year": 2015,
+      "license": "cc by",
+      "study_type": "mechanism",
+      "license_spot_checked": false
+    },
+    {
+      "pmcid": "PMC5550563",
+      "doi": "10.1038/ijo.2017.98",
+      "title": "Chronic intrahypothalamic rather than subcutaneous liraglutide treatment reduces body weight gain and stimulates the melanocortin receptor system.",
+      "year": 2017,
+      "license": "cc by",
+      "study_type": "mechanism",
+      "license_spot_checked": true
+    },
+    {
+      "pmcid": "PMC5816835",
+      "doi": "10.1155/2018/6482958",
+      "title": "Liraglutide, a GLP-1 Receptor Agonist, Which Decreases Hypothalamic 5-HT2A Receptor Expression, Reduces Appetite and Body Weight Independently of Serotonin Synthesis in Mice.",
+      "year": 2018,
+      "license": "cc by",
+      "study_type": "mechanism",
+      "license_spot_checked": false
+    },
+    {
+      "pmcid": "PMC7526454",
+      "doi": "10.1172/jci.insight.140532",
+      "title": "Tirzepatide is an imbalanced and biased dual GIP and GLP-1 receptor agonist.",
+      "year": 2020,
+      "license": "cc by",
+      "study_type": "mechanism",
+      "license_spot_checked": true
+    },
+    {
+      "pmcid": "PMC9300292",
+      "doi": "10.1155/2022/6813017",
+      "title": "Semaglutide Protects against 6-OHDA Toxicity by Enhancing Autophagy and Inhibiting Oxidative Stress.",
+      "year": 2022,
+      "license": "cc by",
+      "study_type": "mechanism",
+      "license_spot_checked": false
+    }
+  ],
+  "rejected": [
+    {
+      "pmcid": "PMC4675553",
+      "reason": "no license listed"
+    },
+    {
+      "pmcid": "PMC4433075",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC4503942",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC4509428",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC4627533",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC4506413",
+      "reason": "eligible, not selected: randomised trial or trial analysis, bucket full"
+    },
+    {
+      "pmcid": "PMC4477352",
+      "reason": "no license listed"
+    },
+    {
+      "pmcid": "PMC5042083",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC4646588",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC4386791",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC4632965",
+      "reason": "eligible, not selected: lower priority for the study-type mix"
+    },
+    {
+      "pmcid": "PMC4878312",
+      "reason": "no license listed"
+    },
+    {
+      "pmcid": "PMC4654309",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC4388383",
+      "reason": "eligible, not selected: lower priority for the study-type mix"
+    },
+    {
+      "pmcid": "PMC4321412",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC4608276",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC4522987",
+      "reason": "eligible, not selected: lower priority for the study-type mix"
+    },
+    {
+      "pmcid": "PMC4657614",
+      "reason": "no license listed"
+    },
+    {
+      "pmcid": "PMC4647172",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC4542436",
+      "reason": "no license listed"
+    },
+    {
+      "pmcid": "PMC5042081",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC4574859",
+      "reason": "eligible, not selected: lower priority for the study-type mix"
+    },
+    {
+      "pmcid": "PMC4864000",
+      "reason": "eligible, not selected: lower priority for the study-type mix"
+    },
+    {
+      "pmcid": "PMC5054929",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC4575308",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC4692091",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC4424381",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC4536638",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC4415988",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC4364855",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC4521677",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC4398015",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC4374077",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC5001217",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC5045635",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC5616361",
+      "reason": "no license listed"
+    },
+    {
+      "pmcid": "PMC5025740",
+      "reason": "eligible, not selected: lower priority for the study-type mix"
+    },
+    {
+      "pmcid": "PMC4854507",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC4923407",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC4833487",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC4999598",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC4883776",
+      "reason": "eligible, not selected: lower priority for the study-type mix"
+    },
+    {
+      "pmcid": "PMC4934555",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC5049632",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC5129471",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC4946784",
+      "reason": "eligible, not selected: lower priority for the study-type mix"
+    },
+    {
+      "pmcid": "PMC5064615",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC6518065",
+      "reason": "eligible, not selected: randomised trial or trial analysis, bucket full"
+    },
+    {
+      "pmcid": "PMC4934019",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC4823510",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC4900975",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC5061097",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC4847893",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC4833480",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC5069304",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC5032744",
+      "reason": "eligible, not selected: lower priority for the study-type mix"
+    },
+    {
+      "pmcid": "PMC4812441",
+      "reason": "eligible, not selected: lower priority for the study-type mix"
+    },
+    {
+      "pmcid": "PMC5065664",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC4861603",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC4749391",
+      "reason": "eligible, not selected: lower priority for the study-type mix"
+    },
+    {
+      "pmcid": "PMC6113423",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC4960858",
+      "reason": "eligible, not selected: randomised trial or trial analysis, bucket full"
+    },
+    {
+      "pmcid": "PMC5471954",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC4995661",
+      "reason": "eligible, not selected: lower priority for the study-type mix"
+    },
+    {
+      "pmcid": "PMC5067625",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC4800673",
+      "reason": "eligible, not selected: lower priority for the study-type mix"
+    },
+    {
+      "pmcid": "PMC5687110",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC5483425",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC5556578",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC5637292",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC5654048",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC5669128",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC5813471",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC5741550",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC5521981",
+      "reason": "no license listed"
+    },
+    {
+      "pmcid": "PMC5699170",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC5216099",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC5437616",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC5717876",
+      "reason": "license: cc by-nc-sa"
+    },
+    {
+      "pmcid": "PMC5347937",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC5248619",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC5380501",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC5306118",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC5574229",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC5241936",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC5734170",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC5688988",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC5733371",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC5713459",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC5626306",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC5452636",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC5391817",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC5481984",
+      "reason": "no license listed"
+    },
+    {
+      "pmcid": "PMC5510927",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC5306117",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC5655710",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC5497034",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC6448809",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC5934244",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC6187952",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC5984923",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC6308032",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC6314963",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC6245208",
+      "reason": "no license listed"
+    },
+    {
+      "pmcid": "PMC5898167",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC6124835",
+      "reason": "license: cc by-nc-sa"
+    },
+    {
+      "pmcid": "PMC5898172",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC6175428",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC5910468",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC6243215",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC6207516",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC5984915",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC5999272",
+      "reason": "eligible, not selected: lower priority for the study-type mix"
+    },
+    {
+      "pmcid": "PMC5898162",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC6092884",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC6360919",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC5987616",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC6164486",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC6092894",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC6187960",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC5951239",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC5933032",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC6033861",
+      "reason": "eligible, not selected: lower priority for the study-type mix"
+    },
+    {
+      "pmcid": "PMC6064587",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC5984907",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC6192082",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC5959222",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC6667915",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC6187959",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC5984931",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC5984927",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC5984941",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC6612343",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC6657126",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC6860465",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC6468830",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC6400152",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC6777406",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC6349296",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC6341287",
+      "reason": "no license listed"
+    },
+    {
+      "pmcid": "PMC6822857",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC6709822",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC6974445",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC6823542",
+      "reason": "eligible, not selected: lower priority for the study-type mix"
+    },
+    {
+      "pmcid": "PMC6385692",
+      "reason": "no license listed"
+    },
+    {
+      "pmcid": "PMC6585654",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC6594226",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC6848399",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC6540886",
+      "reason": "license: cc by-nc-sa"
+    },
+    {
+      "pmcid": "PMC6794226",
+      "reason": "no license listed"
+    },
+    {
+      "pmcid": "PMC6739021",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC6531579",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC6861096",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC6747202",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC6437305",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC6780762",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC6528392",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC6463061",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC6587509",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC6437254",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC6994526",
+      "reason": "eligible, not selected: lower priority for the study-type mix"
+    },
+    {
+      "pmcid": "PMC6528396",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC6830609",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC6769880",
+      "reason": "eligible, not selected: lower priority for the study-type mix"
+    },
+    {
+      "pmcid": "PMC6553253",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC6825952",
+      "reason": "eligible, not selected: lower priority for the study-type mix"
+    },
+    {
+      "pmcid": "PMC7566932",
+      "reason": "no license listed"
+    },
+    {
+      "pmcid": "PMC7539915",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC7209230",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC7069837",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC7560915",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC7566936",
+      "reason": "no license listed"
+    },
+    {
+      "pmcid": "PMC7374997",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC7497577",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC7308078",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC7756479",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC7641556",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC7245355",
+      "reason": "no license listed"
+    },
+    {
+      "pmcid": "PMC7364240",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC6965564",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC7509023",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC7766765",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC7563069",
+      "reason": "eligible, not selected: lower priority for the study-type mix"
+    },
+    {
+      "pmcid": "PMC7231090",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC7695495",
+      "reason": "eligible, not selected: lower priority for the study-type mix"
+    },
+    {
+      "pmcid": "PMC7509018",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC7239829",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC7434815",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC7713153",
+      "reason": "eligible, not selected: lower priority for the study-type mix"
+    },
+    {
+      "pmcid": "PMC7507137",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC7919219",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC7310317",
+      "reason": "eligible, not selected: systematic review or meta-analysis, bucket full"
+    },
+    {
+      "pmcid": "PMC9050719",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC7209270",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC7540535",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC7261312",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC7318657",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC7729374",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC7708309",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC6944817",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC8468399",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC8779403",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC7843845",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC8613929",
+      "reason": "eligible, not selected: editorial, letter or commentary"
+    },
+    {
+      "pmcid": "PMC8342688",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC8666366",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC7947125",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC8321622",
+      "reason": "no license listed"
+    },
+    {
+      "pmcid": "PMC8496444",
+      "reason": "eligible, not selected: editorial, letter or commentary"
+    },
+    {
+      "pmcid": "PMC7937847",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC8332596",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC8959194",
+      "reason": "license: cc by-nc-sa"
+    },
+    {
+      "pmcid": "PMC8527576",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC8537322",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC8470357",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC7823251",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC8959203",
+      "reason": "license: cc by-nc-sa"
+    },
+    {
+      "pmcid": "PMC8039426",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC8178715",
+      "reason": "no license listed"
+    },
+    {
+      "pmcid": "PMC8928930",
+      "reason": "no license listed"
+    },
+    {
+      "pmcid": "PMC8264388",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC8054345",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC8428016",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC8419532",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC8062751",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC8307742",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC8526285",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC8388926",
+      "reason": "eligible, not selected: lower priority for the study-type mix"
+    },
+    {
+      "pmcid": "PMC8099952",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC8529310",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC8807560",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC8346189",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC8089001",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC8286099",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC9599125",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC9624686",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC9606350",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC9747662",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC9450447",
+      "reason": "eligible, not selected: editorial, letter or commentary"
+    },
+    {
+      "pmcid": "PMC9159769",
+      "reason": "no license listed"
+    },
+    {
+      "pmcid": "PMC9438179",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC9624730",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC8947217",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC8995488",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC10662004",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC9502467",
+      "reason": "eligible, not selected: lower priority for the study-type mix"
+    },
+    {
+      "pmcid": "PMC9478023",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC9627143",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC9494570",
+      "reason": "eligible, not selected: systematic review or meta-analysis, bucket full"
+    },
+    {
+      "pmcid": "PMC9527616",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC10978364",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC8990484",
+      "reason": "eligible, not selected: editorial, letter or commentary"
+    },
+    {
+      "pmcid": "PMC9695991",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC9807016",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC9868802",
+      "reason": "eligible, not selected: lower priority for the study-type mix"
+    },
+    {
+      "pmcid": "PMC10662101",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC8804263",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC8914474",
+      "reason": "eligible, not selected: systematic review or meta-analysis, bucket full"
+    },
+    {
+      "pmcid": "PMC9791574",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC9678466",
+      "reason": "eligible, not selected: lower priority for the study-type mix"
+    },
+    {
+      "pmcid": "PMC9531309",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC9696750",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC9268041",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC9630190",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC9357557",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC10779638",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC10554467",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC10474213",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC10651701",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC10722293",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC10550307",
+      "reason": "eligible, not selected: lower priority for the study-type mix"
+    },
+    {
+      "pmcid": "PMC10584355",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC10597950",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC10144237",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC10578411",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC10241427",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC10597955",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC10497995",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC10552354",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC10987053",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC10446470",
+      "reason": "eligible, not selected: editorial, letter or commentary"
+    },
+    {
+      "pmcid": "PMC10009293",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC10533252",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC10739421",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC10599987",
+      "reason": "eligible, not selected: randomised trial or trial analysis, bucket full"
+    },
+    {
+      "pmcid": "PMC10326094",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC10500557",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC10253495",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC10638946",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC10230051",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC10304532",
+      "reason": "license: cc by-nc-sa"
+    },
+    {
+      "pmcid": "PMC10499716",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC10341852",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC10122586",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC9992880",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC10377278",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC10186594",
+      "reason": "eligible, not selected: editorial, letter or commentary"
+    },
+    {
+      "pmcid": "PMC10553987",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC11728110",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC11316468",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC11508750",
+      "reason": "eligible, not selected: lower priority for the study-type mix"
+    },
+    {
+      "pmcid": "PMC11469819",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC11282421",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC11437580",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC11628494",
+      "reason": "eligible, not selected: editorial, letter or commentary"
+    },
+    {
+      "pmcid": "PMC11598331",
+      "reason": "eligible, not selected: editorial, letter or commentary"
+    },
+    {
+      "pmcid": "PMC11117622",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC12118674",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC11365716",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC11346152",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC11304055",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC11453121",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC11395482",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC11201978",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC11589535",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC10986166",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC11453490",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC11697392",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC11362115",
+      "reason": "no license listed"
+    },
+    {
+      "pmcid": "PMC11579408",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC11494456",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC10999055",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC10901658",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC11466209",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC11404059",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC11398621",
+      "reason": "eligible, not selected: lower priority for the study-type mix"
+    },
+    {
+      "pmcid": "PMC10965408",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC10782143",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC11518015",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC11745841",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC11522117",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC11895656",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC12480074",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC12652702",
+      "reason": "eligible, not selected: lower priority for the study-type mix"
+    },
+    {
+      "pmcid": "PMC12694975",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC12551431",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC12578383",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC12634801",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC12700842",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC12431743",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC12651817",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC12753325",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC12711348",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC12549411",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC12719006",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC12767249",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC12702299",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC12560356",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC12483915",
+      "reason": "eligible, not selected: lower priority for the study-type mix"
+    },
+    {
+      "pmcid": "PMC12660513",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC12616672",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC12644520",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC12357579",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC12209052",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC12491786",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC12214899",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC12745189",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC12752087",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC12209093",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC12056664",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC12452214",
+      "reason": "eligible, not selected: lower priority for the study-type mix"
+    },
+    {
+      "pmcid": "PMC12624097",
+      "reason": "eligible, not selected: lower priority for the study-type mix"
+    },
+    {
+      "pmcid": "PMC12564601",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC12431796",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC12413826",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC13580159",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC13802335",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC13697244",
+      "reason": "eligible, not selected: lower priority for the study-type mix"
+    },
+    {
+      "pmcid": "PMC13847507",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC13678031",
+      "reason": "eligible, not selected: editorial, letter or commentary"
+    },
+    {
+      "pmcid": "PMC13607358",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC13570719",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC13406544",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC13764202",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC13491103",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC13806819",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC13806367",
+      "reason": "eligible, not selected: systematic review or meta-analysis, bucket full"
+    },
+    {
+      "pmcid": "PMC13841440",
+      "reason": "eligible, not selected: systematic review or meta-analysis, bucket full"
+    },
+    {
+      "pmcid": "PMC13741813",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC13607036",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC13810475",
+      "reason": "eligible, not selected: lower priority for the study-type mix"
+    },
+    {
+      "pmcid": "PMC13646783",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC13800246",
+      "reason": "eligible, not selected: lower priority for the study-type mix"
+    },
+    {
+      "pmcid": "PMC13861143",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC13381347",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC13749394",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC13475380",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC13630132",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC13447287",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC13815446",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC13737382",
+      "reason": "eligible, not selected: lower priority for the study-type mix"
+    },
+    {
+      "pmcid": "PMC13720596",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC13545273",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC13711673",
+      "reason": "license: cc by-nc"
+    },
+    {
+      "pmcid": "PMC13708705",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC13687161",
+      "reason": "eligible, not selected: lower priority for the study-type mix"
+    },
+    {
+      "pmcid": "PMC13395827",
+      "reason": "license: cc by-nc-nd"
+    },
+    {
+      "pmcid": "PMC4358711",
+      "reason": "eligible, not selected: trial design paper, no results"
+    },
+    {
+      "pmcid": "PMC4407869",
+      "reason": "eligible, not selected: randomised trial or trial analysis, bucket full"
+    },
+    {
+      "pmcid": "PMC4901099",
+      "reason": "eligible, not selected: randomised trial or trial analysis, bucket full"
+    },
+    {
+      "pmcid": "PMC4657099",
+      "reason": "eligible, not selected: randomised trial or trial analysis, bucket full"
+    },
+    {
+      "pmcid": "PMC4955217",
+      "reason": "eligible, not selected: trial design paper, no results"
+    },
+    {
+      "pmcid": "PMC5286837",
+      "reason": "eligible, not selected: randomised trial or trial analysis, bucket full"
+    },
+    {
+      "pmcid": "PMC5468988",
+      "reason": "eligible, not selected: randomised trial or trial analysis, bucket full"
+    },
+    {
+      "pmcid": "PMC6315606",
+      "reason": "eligible, not selected: randomised trial or trial analysis, bucket full"
+    },
+    {
+      "pmcid": "PMC5759220",
+      "reason": "eligible, not selected: randomised trial or trial analysis, bucket full"
+    },
+    {
+      "pmcid": "PMC5891985",
+      "reason": "eligible, not selected: randomised trial or trial analysis, bucket full"
+    },
+    {
+      "pmcid": "PMC6492440",
+      "reason": "eligible, not selected: randomised trial or trial analysis, bucket full"
+    },
+    {
+      "pmcid": "PMC6620358",
+      "reason": "eligible, not selected: randomised trial or trial analysis, bucket full"
+    },
+    {
+      "pmcid": "PMC6677680",
+      "reason": "eligible, not selected: randomised trial or trial analysis, bucket full"
+    },
+    {
+      "pmcid": "PMC6823961",
+      "reason": "eligible, not selected: randomised trial or trial analysis, bucket full"
+    },
+    {
+      "pmcid": "PMC6915907",
+      "reason": "eligible, not selected: randomised trial or trial analysis, bucket full"
+    },
+    {
+      "pmcid": "PMC6890592",
+      "reason": "eligible, not selected: randomised trial or trial analysis, bucket full"
+    },
+    {
+      "pmcid": "PMC8134438",
+      "reason": "eligible, not selected: randomised trial or trial analysis, bucket full"
+    },
+    {
+      "pmcid": "PMC8448739",
+      "reason": "eligible, not selected: randomised trial or trial analysis, bucket full"
+    },
+    {
+      "pmcid": "PMC8684205",
+      "reason": "eligible, not selected: randomised trial or trial analysis, bucket full"
+    },
+    {
+      "pmcid": "PMC7791686",
+      "reason": "eligible, not selected: randomised trial or trial analysis, bucket full"
+    },
+    {
+      "pmcid": "PMC8277686",
+      "reason": "eligible, not selected: randomised trial or trial analysis, bucket full"
+    },
+    {
+      "pmcid": "PMC9486455",
+      "reason": "eligible, not selected: randomised trial or trial analysis, bucket full"
+    },
+    {
+      "pmcid": "PMC9381852",
+      "reason": "eligible, not selected: randomised trial or trial analysis, bucket full"
+    },
+    {
+      "pmcid": "PMC9428699",
+      "reason": "eligible, not selected: randomised trial or trial analysis, bucket full"
+    },
+    {
+      "pmcid": "PMC8740474",
+      "reason": "eligible, not selected: randomised trial or trial analysis, bucket full"
+    },
+    {
+      "pmcid": "PMC9389936",
+      "reason": "eligible, not selected: randomised trial or trial analysis, bucket full"
+    },
+    {
+      "pmcid": "PMC9378667",
+      "reason": "eligible, not selected: randomised trial or trial analysis, bucket full"
+    },
+    {
+      "pmcid": "PMC9458907",
+      "reason": "eligible, not selected: randomised trial or trial analysis, bucket full"
+    },
+    {
+      "pmcid": "PMC9960425",
+      "reason": "eligible, not selected: randomised trial or trial analysis, bucket full"
+    },
+    {
+      "pmcid": "PMC10447249",
+      "reason": "eligible, not selected: randomised trial or trial analysis, bucket full"
+    },
+    {
+      "pmcid": "PMC10539428",
+      "reason": "eligible, not selected: randomised trial or trial analysis, bucket full"
+    },
+    {
+      "pmcid": "PMC10663148",
+      "reason": "eligible, not selected: randomised trial or trial analysis, bucket full"
+    },
+    {
+      "pmcid": "PMC9899911",
+      "reason": "eligible, not selected: randomised trial or trial analysis, bucket full"
+    },
+    {
+      "pmcid": "PMC10926323",
+      "reason": "eligible, not selected: randomised trial or trial analysis, bucket full"
+    },
+    {
+      "pmcid": "PMC10971983",
+      "reason": "eligible, not selected: randomised trial or trial analysis, bucket full"
+    },
+    {
+      "pmcid": "PMC11400859",
+      "reason": "eligible, not selected: randomised trial or trial analysis, bucket full"
+    },
+    {
+      "pmcid": "PMC11291866",
+      "reason": "eligible, not selected: randomised trial or trial analysis, bucket full"
+    },
+    {
+      "pmcid": "PMC10933706",
+      "reason": "eligible, not selected: randomised trial or trial analysis, bucket full"
+    },
+    {
+      "pmcid": "PMC11154779",
+      "reason": "eligible, not selected: randomised trial or trial analysis, bucket full"
+    },
+    {
+      "pmcid": "PMC12365570",
+      "reason": "eligible, not selected: randomised trial or trial analysis, bucket full"
+    },
+    {
+      "pmcid": "PMC12532586",
+      "reason": "eligible, not selected: randomised trial or trial analysis, bucket full"
+    },
+    {
+      "pmcid": "PMC12689399",
+      "reason": "eligible, not selected: randomised trial or trial analysis, bucket full"
+    },
+    {
+      "pmcid": "PMC12765414",
+      "reason": "eligible, not selected: randomised trial or trial analysis, bucket full"
+    },
+    {
+      "pmcid": "PMC12482426",
+      "reason": "eligible, not selected: randomised trial or trial analysis, bucket full"
+    },
+    {
+      "pmcid": "PMC12722407",
+      "reason": "eligible, not selected: randomised trial or trial analysis, bucket full"
+    },
+    {
+      "pmcid": "PMC12250273",
+      "reason": "eligible, not selected: randomised trial or trial analysis, bucket full"
+    },
+    {
+      "pmcid": "PMC13768188",
+      "reason": "eligible, not selected: randomised trial or trial analysis, bucket full"
+    },
+    {
+      "pmcid": "PMC13391369",
+      "reason": "eligible, not selected: randomised trial or trial analysis, bucket full"
+    },
+    {
+      "pmcid": "PMC13473623",
+      "reason": "eligible, not selected: randomised trial or trial analysis, bucket full"
+    },
+    {
+      "pmcid": "PMC13472849",
+      "reason": "eligible, not selected: randomised trial or trial analysis, bucket full"
+    },
+    {
+      "pmcid": "PMC13797324",
+      "reason": "eligible, not selected: randomised trial or trial analysis, bucket full"
+    },
+    {
+      "pmcid": "PMC12948953",
+      "reason": "eligible, not selected: randomised trial or trial analysis, bucket full"
+    },
+    {
+      "pmcid": "PMC13388483",
+      "reason": "eligible, not selected: randomised trial or trial analysis, bucket full"
+    },
+    {
+      "pmcid": "PMC13646344",
+      "reason": "eligible, not selected: randomised trial or trial analysis, bucket full"
+    },
+    {
+      "pmcid": "PMC13017370",
+      "reason": "eligible, not selected: lower priority for the study-type mix"
+    },
+    {
+      "pmcid": "PMC6619442",
+      "reason": "eligible, not selected: lower priority for the study-type mix"
+    },
+    {
+      "pmcid": "PMC5813445",
+      "reason": "eligible, not selected: editorial, letter or commentary"
+    },
+    {
+      "pmcid": "PMC4891842",
+      "reason": "eligible, not selected: lower priority for the study-type mix"
+    },
+    {
+      "pmcid": "PMC4750199",
+      "reason": "eligible, not selected: randomised trial or trial analysis, bucket full"
+    },
+    {
+      "pmcid": "PMC13243996",
+      "reason": "eligible, not selected: randomised trial or trial analysis, bucket full"
+    },
+    {
+      "pmcid": "PMC11015952",
+      "reason": "eligible, not selected: lower priority for the study-type mix"
+    },
+    {
+      "pmcid": "PMC10350618",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC9440529",
+      "reason": "eligible, not selected: lower priority for the study-type mix"
+    },
+    {
+      "pmcid": "PMC9751689",
+      "reason": "eligible, not selected: lower priority for the study-type mix"
+    },
+    {
+      "pmcid": "PMC9052629",
+      "reason": "eligible, not selected: systematic review or meta-analysis, bucket full"
+    },
+    {
+      "pmcid": "PMC8039387",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC7526237",
+      "reason": "eligible, not selected: lower priority for the study-type mix"
+    },
+    {
+      "pmcid": "PMC13731004",
+      "reason": "eligible, not selected: randomised trial or trial analysis, bucket full"
+    },
+    {
+      "pmcid": "PMC13474186",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC11987489",
+      "reason": "eligible, not selected: lower priority for the study-type mix"
+    },
+    {
+      "pmcid": "PMC10504076",
+      "reason": "eligible, not selected: lower priority for the study-type mix"
+    },
+    {
+      "pmcid": "PMC10288970",
+      "reason": "eligible, not selected: lower priority for the study-type mix"
+    },
+    {
+      "pmcid": "PMC9182751",
+      "reason": "eligible, not selected: narrative or other review"
+    },
+    {
+      "pmcid": "PMC9713290",
+      "reason": "eligible, not selected: lower priority for the study-type mix"
+    },
+    {
+      "pmcid": "PMC13538732",
+      "reason": "eligible, not selected: editorial, letter or commentary"
+    },
+    {
+      "pmcid": "PMC10859014",
+      "reason": "eligible, not selected: lower priority for the study-type mix"
+    },
+    {
+      "pmcid": "PMC10039543",
+      "reason": "eligible, not selected: lower priority for the study-type mix"
+    },
+    {
+      "pmcid": "PMC9496310",
+      "reason": "eligible, not selected: editorial, letter or commentary"
+    },
+    {
+      "pmcid": "PMC13574348",
+      "reason": "eligible, not selected: randomised trial or trial analysis, bucket full"
+    },
+    {
+      "pmcid": "PMC13243933",
+      "reason": "eligible, not selected: editorial, letter or commentary"
+    },
+    {
+      "pmcid": "PMC13448875",
+      "reason": "eligible, not selected: lower priority for the study-type mix"
+    },
+    {
+      "pmcid": "PMC13190271",
+      "reason": "eligible, not selected: randomised trial or trial analysis, bucket full"
+    },
+    {
+      "pmcid": "PMC12529593",
+      "reason": "eligible, not selected: erratum or correction"
+    },
+    {
+      "pmcid": "PMC12277595",
+      "reason": "eligible, not selected: lower priority for the study-type mix"
+    },
+    {
+      "pmcid": "PMC11222733",
+      "reason": "eligible, not selected: editorial, letter or commentary"
+    },
+    {
+      "pmcid": "PMC11439431",
+      "reason": "eligible, not selected: editorial, letter or commentary"
+    },
+    {
+      "pmcid": "PMC11222994",
+      "reason": "eligible, not selected: lower priority for the study-type mix"
+    },
+    {
+      "pmcid": "PMC11957674",
+      "reason": "eligible, not selected: lower priority for the study-type mix"
+    }
+  ]
+}

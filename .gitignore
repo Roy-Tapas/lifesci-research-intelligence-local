@@ -1,0 +1,17 @@
+﻿.env
+*.key
+*credentials*.json
+application_default_credentials.json
+.venv/
+__pycache__/
+data/raw/*
+!data/raw/checksums.json
+data/cache/
+evals/reports/*.html
+terraform.tfstate*
+.terraform/
+
+.vscode/
+
+# Retrieval evaluation output (per-run CSVs; regenerate with evals.run_retrieval)
+evals/results/
