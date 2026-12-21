@@ -61,18 +61,77 @@ also answers two no-evidence questions with hedged, tangential citations instead
 
 ## Quick start
 
-Needs Docker with Compose, an Anthropic API key and a Google Cloud project with Vertex AI enabled
-(embeddings and the semantic ranker make small paid calls). Local development uses Application Default
-Credentials: run `gcloud auth application-default login` first.
+Tested end to end on Windows with Docker Desktop, from a clean clone with a fresh database. Linux and
+macOS are untested.
+
+You need:
+
+- Docker with Compose.
+- An Anthropic API key.
+- A Google Cloud project with the Vertex AI API enabled. Embeddings and the semantic ranker make small
+  paid calls: one agent question cost $0.08 in testing, and loading the corpus makes about 50 embedding
+  calls.
+- Application Default Credentials: run `gcloud auth application-default login` once. Compose mounts that
+  file into the containers read-only.
+- Python 3.12 and [uv](https://docs.astral.sh/uv/), only if you want to run the tests.
+
+**1. Configure `.env`**
 
 ```bash
-cp .env.example .env            # then fill in the values; .env is gitignored, never commit it
-docker compose up -d --build    # db, mcp, agent, api, ui
-docker compose --profile ingest run --rm ingestion python -m ingestion.fetch   # download the corpus
-docker compose --profile ingest run --rm ingestion                              # load it
+cp .env.example .env
 ```
 
-Open http://127.0.0.1:7860. The API is on http://127.0.0.1:8000. MCP and the agent are not published.
+Edit `.env` (it is gitignored, never commit it) and set:
+
+| Key | Value |
+|---|---|
+| `POSTGRES_PASSWORD` | any random string, for example `python -c "import secrets; print(secrets.token_hex(24))"` |
+| `ANTHROPIC_API_KEY` | your key |
+| `GCP_PROJECT_ID` | your Google Cloud project id |
+| `MCP_TOKEN` | a random string (replace `CHANGE_ME`) |
+| `MCP_DATABASE_URL` | replace `CHANGE_ME` in the URL with another random string (use hex, so it is URL-safe) |
+
+Leave the other keys as they are. `DATABASE_URL` picks up `POSTGRES_PASSWORD` by itself, and Compose
+points the containers at the `db` service, so `localhost` in these URLs is fine.
+
+**2. Start the stack**
+
+```bash
+docker compose up -d --build    # db, mcp, agent, api, ui; the first build takes a few minutes
+```
+
+All five services should report `healthy` in `docker compose ps`. The knowledge base is empty until
+step 4, so do not ask questions yet.
+
+**3. Download the corpus (50 open-access papers from Europe PMC)**
+
+```bash
+docker compose --profile ingest run --rm ingestion python -m ingestion.fetch
+```
+
+This prints nothing until it finishes. When Europe PMC is slow or returning HTTP 500/503 errors it can
+take over an hour (it did in testing). If it ends with `Failed to download: <n>` and a non-zero
+exit code, run the same command again: it keeps the files it already has and fetches only the rest.
+A line such as `Changed upstream since last recorded: 3` is informational: Europe PMC updated a paper
+since the checksums in `data/raw/checksums.json` were recorded.
+
+**4. Load it, then give the MCP service its database password**
+
+```bash
+docker compose --profile ingest run --rm ingestion
+docker compose --profile ingest run --rm ingestion python -m retrieval.provision --apply
+```
+
+The first command creates the database schema and loads the papers (about 800 passages, 30 seconds). The
+passage count can differ slightly from the 794 in the results below, because the papers change upstream.
+The second sets the password of the read-only `lifesci_mcp` database role to the one in
+`MCP_DATABASE_URL`. Without it the MCP service cannot sign in and questions fail.
+
+**5. Ask a question**
+
+Open http://127.0.0.1:7860, click "STEP 5 weight loss" and send it in agentic mode. A good run takes
+20 to 60 seconds and ends with an answer citing a `[P<id>]` passage. The API is on
+http://127.0.0.1:8000. MCP and the agent are not published.
 
 Notes:
 
@@ -82,7 +141,9 @@ Notes:
   ([ADR 0005](docs/adr/0005-user-identity-propagation.md)). Do not expose this stack to a network.
 - Model Armor screening (G5, G7) is a local stub until Part B. Per-user and global daily quotas are set
   higher than the code defaults in `compose.yaml` for local use.
-- Tests: `uv sync` then `uv run pytest -q` (no paid calls; the services are mocked).
+- Tests: `uv sync` then `uv run pytest -q` (no paid calls; the services are mocked). 988 passed and 1
+  skipped on a clean clone in about two minutes.
+- To stop and wipe everything: `docker compose down -v`.
 
 ## Documentation
 
