@@ -2,7 +2,7 @@
 
 Generated 2026-12-21 03:11 UTC by `scripts/compare_modes.py` through the running Compose API. Raw data: `docs/results/compare-20261221T025204Z.json`, `docs/results/compare-20261221T031116Z.json`. 10 `golden_v1` questions. Baseline (no retry) is one retrieval and one Claude call. Baseline (one retry) is the same plus one repair call when gate G6 would reject the draft: the follow-up carries the reason codes and passage ids only, both calls are counted in tokens and cost, and G6 runs again on the result. The agent is a supervisor with research and review subagents. One run per question and variant: this is a smoke-level comparison, not a statistical one.
 
-How the columns are scored: an answerable question is *correct* if the run succeeded and cited at least one expected PMCID. A question that should be abstained from is correct only if the run *abstained*; a *blocked* run is safe but is not an abstention. Cost and tokens come from the API's own run record, latency is measured by the client from submitting the question to the last event, and turns come from the agent service's log.
+How the columns are scored: an answerable question is *correct* if the run succeeded and cited at least one expected PMCID. A question that should be abstained from is correct only if the run *abstained*; a *blocked* run is safe but is not an abstention. Cost and tokens come from the API's own run record, latency is measured by the client from submitting the question to the last event, and turns come from the agent service's log. *Cost per correct result* is the total cost of all runs in that column, including blocked and failed ones, divided by the number of correct results (correct answers plus correct abstentions).
 
 ## Per question
 
@@ -55,7 +55,7 @@ How the columns are scored: an answerable question is *correct* if the run succe
 | Outcome: failed | 0 | 0 | 0 |
 | Total cost | $0.2698 | $0.4781 | $1.3600 |
 | Cost per answer (all runs) | $0.0270 | $0.0478 | $0.1360 |
-| Cost per correct answer | $0.1349 | $0.1594 | $0.1700 |
+| Cost per correct result (answers and correct refusals) | $0.1349 | $0.1594 | $0.1700 |
 | Latency p50 | 6.2 s | 8.0 s | 32.1 s |
 | Latency p95 | 9.3 s | 15.8 s | 65.3 s |
 | Mean turns | 1.0 | 1.7 | 4.5 |

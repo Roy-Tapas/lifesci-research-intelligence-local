@@ -3,11 +3,15 @@
 > **Research use only. Not medical advice.** See [DISCLAIMER.md](DISCLAIMER.md).
 
 A cited-evidence assistant for GLP-1 and metabolic disease research. You ask a question; it searches a
-small corpus of open-access (CC BY) trial papers, answers in a few paragraphs, and backs every claim
-with a `[P<id>]` tag and a verbatim quote from the passage it came from. Citation checks, quotas and
-input screening are enforced in application code (gates G1 to G7), not in prompts, and the answer is
-blocked or abstained rather than shown when the evidence does not support it. This repository is Part A:
-the local system, a Gradio UI, a FastAPI API, a Claude agent with research and review subagents, an MCP
+small corpus of open-access (CC BY) trial papers, answers in a few paragraphs, and backs its claims
+with `[P<id>]` tags, each backed by a verbatim quote from the passage it cites. The controls (gates G1 to
+G7, including quotas and the citation checks) are enforced in application code, not in prompts. An
+answer is blocked, not shown, when its citation checks fail (gate G6): a cited passage was not
+retrieved, a quote is not a verbatim excerpt of at least 40 characters and 6 words, the tags and the
+citations do not match, or a number in a tagged sentence is not in its quote. The model may also abstain
+when it finds no evidence. The input and output screening gates, G5 and G7, are local stand-ins that
+only match a fixed marker text: they are not a content filter until the cloud deployment replaces them
+with Model Armor. This repository is Part A: the local system, a Gradio UI, a FastAPI API, a Claude agent with research and review subagents, an MCP
 retrieval service and Postgres with pgvector, all run with `docker compose`.
 
 ![The LifeSci Research Intelligence web app: a question about semaglutide weight loss at two years, a cited answer with [P132] and [P139] tags in the chat, and the Status panel listing the search, review and reading steps with their timings](docs/images/app-screenshot.png)
@@ -23,14 +27,20 @@ flowchart LR
     API -- HTTP --> AG[Agent service<br/>supervisor + research + review subagents]
     AG -- MCP, token --> MCP[MCP service<br/>5 read-only tools]
     MCP -- read-only role --> DB[(Postgres + pgvector<br/>knowledge / app schemas)]
-    API -- app schema --> DB
+    AG -. "baseline mode: read-only role" .-> DB
+    API -- "app schema; reads passages for G6" --> DB
     AG -. Anthropic API .-> LLM[Claude]
-    MCP -. Vertex AI .-> EMB[Embeddings + ranker]
+    MCP -. "query embedding" .-> EMB[Google Vertex AI<br/>embeddings]
+    AG -. "baseline mode: query embedding" .-> EMB
     API -. citation, quote and number checks .-> G6{{G6}}
 ```
 
-The UI never calls the database or the model. Retrieved text is treated as untrusted data. Boundaries
-and decisions are in the [ADRs](#documentation).
+The UI never calls the database or the model. Retrieved text is treated as untrusted data. Baseline mode
+runs inside the agent service, so that service also holds a read-only database connection and calls
+Google for the embedding (agentic mode reaches both only through the MCP service). The Vertex AI
+semantic ranker is off by default, and neither the MCP service nor baseline mode calls it; only the
+retrieval evaluation turns it on (`RERANK=on`). Boundaries and decisions are in the
+[ADRs](#documentation).
 
 ## Results
 
@@ -46,6 +56,11 @@ small-sample results: read them as a smoke test, not a benchmark.
 | Hybrid RRF (default) | 0.794 | 0.540 | 0.563 | 21 ms |
 | Hybrid + rerank | 0.838 | 0.518 | 0.556 | 2009 ms |
 
+The p95 latency is search time only. For the dense and hybrid rows it excludes the query-embedding call
+(the timed runs used a warm embedding cache). That call had a p95 of 273 ms in the full run and 1255 ms
+in a second run, so add roughly 0.3 to 1.3 s for an end-to-end search. The rerank row includes its call
+to the ranking service.
+
 **Baseline vs agent** (10 questions, one run each; full per-question tables, blocked runs and the
 comparison-05 answer in [baseline-vs-agent-v1](docs/results/baseline-vs-agent-v1.md)):
 
@@ -55,8 +70,13 @@ comparison-05 answer in [baseline-vs-agent-v1](docs/results/baseline-vs-agent-v1
 | Correct abstentions (3 questions) | 2/3 | 1/3 | 1/3 |
 | Blocked by gate G6 | 7 | 5 | 0 |
 | Cost per answer | $0.027 | $0.048 | $0.136 |
-| **Cost per correct answer** | **$0.135** | **$0.159** | **$0.170** |
+| **Cost per correct result** (answers and correct refusals) | **$0.135** | **$0.159** | **$0.170** |
 | Latency p50 / p95 | 6 s / 9 s | 8 s / 16 s | 32 s / 65 s |
+
+*Cost per correct result* is the total cost of all runs in that mode, including blocked and failed
+ones, divided by the number of correct results. A result is correct when an answerable question is
+answered with at least one expected paper cited, or when a question that should not be answered ends as
+an abstention. A blocked run is never correct.
 
 Most of the baseline's gap is gate G6 rejecting answers whose quotes do not carry the numbers they
 cite, so it partly measures how well each mode meets that rule, not only answer quality. The agent
@@ -72,10 +92,12 @@ You need:
 
 - Docker with Compose, and ports 5432, 7860 and 8000 free on 127.0.0.1 (stop any local Postgres or other
   stack first).
-- An Anthropic API key.
-- A Google Cloud project with the Vertex AI API enabled. Embeddings and the semantic ranker make small
-  paid calls: one agent question cost $0.08 in testing, and loading the corpus makes about 50 embedding
-  calls.
+- An Anthropic API key. Every model call, in both modes, is billed by Anthropic: one agentic question
+  cost $0.08 to $0.09 in testing ($0.083 and $0.088 in two clean-clone runs).
+- A Google Cloud project with the Vertex AI API enabled, used only for text embeddings. Loading the
+  corpus makes about 50 embedding calls, and each question embeds its query once or more. By the code's
+  own estimate (about $0.00015 per 1,000 input tokens) that is a fraction of a cent per question. The
+  semantic ranker is off by default and the services do not call it.
 - Application Default Credentials: run `gcloud auth application-default login` once. Compose mounts that
   file into the containers read-only.
 - Python 3.12 and [uv](https://docs.astral.sh/uv/), only if you want to run the tests.
@@ -131,7 +153,7 @@ docker compose --profile ingest run --rm ingestion python -m retrieval.provision
 ```
 
 The first command creates the database schema and loads the papers (about 800 passages, about a minute). The
-passage count can differ slightly from the 794 in the results below, because the papers change upstream.
+passage count can differ slightly from the 794 in the results above, because the papers change upstream.
 The second sets the password of the read-only `lifesci_mcp` database role to the one in
 `MCP_DATABASE_URL`. Without it the MCP service cannot sign in and questions fail.
 
@@ -162,7 +184,6 @@ Notes:
 - Results: [docs/results](docs/results/): [retrieval](docs/results/retrieval-v1.md),
   [baseline](docs/results/baseline-v1.md), [baseline vs agent](docs/results/baseline-vs-agent-v1.md) and
   the raw JSON runs
-- Write-ups: [docs/guide](docs/guide/) (placeholder)
 - Decisions ([docs/adr](docs/adr/)):
   [0001 Agent SDK vs LangGraph](docs/adr/0001-claude-agent-sdk-vs-langgraph.md),
   [0003 build retrieval](docs/adr/0003-build-retrieval-vs-vertex-ai-search.md),
@@ -181,10 +202,7 @@ Notes:
 
 ## How this was built
 
-I set the architecture and the standards (boundaries, mandatory controls in code, a test for every
-function, an ADR for every decision), reviewed every plan before it ran, and decided each fix. Claude
-Code wrote the code under my direction. The paid comparison runs, the quote and citation gates and the
-fixes that came out of failed runs are all in the commit history and the ADRs.
+This is an AI-assisted build. I set the goals and constraints, approved the plans, and decided what to build, measure and fix. Claude Code wrote the code under my direction, and I used Claude to help review plans. The main decisions are recorded in the ADRs.
 
 ## Data and licences
 
