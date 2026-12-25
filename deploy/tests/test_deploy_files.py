@@ -158,6 +158,7 @@ ALLOWED_ENV: dict[str, set[str]] = {
         "ANTHROPIC_API_KEY",
         "MCP_TOKEN",
         "DATABASE_URL",  # the read-only lifesci_mcp role, for baseline mode
+        "CLAUDE_MODEL",
         "GCP_PROJECT_ID",
         "EMBED_MODEL",
         "EMBED_DIM",
@@ -175,10 +176,22 @@ ALLOWED_ENV: dict[str, set[str]] = {
     "ui": {"PORT", "API_URL", "UI_LOCAL_USER"},
 }
 FORBIDDEN_ENV: dict[str, set[str]] = {
-    "mcp": {"DATABASE_URL", "POSTGRES_PASSWORD", "ANTHROPIC_API_KEY"},
+    "mcp": {"DATABASE_URL", "POSTGRES_PASSWORD", "ANTHROPIC_API_KEY", "CLAUDE_MODEL"},
     "agent": {"POSTGRES_PASSWORD", "MCP_DATABASE_URL"},
-    "api": {"MCP_DATABASE_URL", "MCP_TOKEN", "POSTGRES_PASSWORD", "ANTHROPIC_API_KEY"},
-    "ui": {"DATABASE_URL", "MCP_DATABASE_URL", "MCP_TOKEN", "ANTHROPIC_API_KEY"},
+    "api": {
+        "MCP_DATABASE_URL",
+        "MCP_TOKEN",
+        "POSTGRES_PASSWORD",
+        "ANTHROPIC_API_KEY",
+        "CLAUDE_MODEL",
+    },
+    "ui": {
+        "DATABASE_URL",
+        "MCP_DATABASE_URL",
+        "MCP_TOKEN",
+        "ANTHROPIC_API_KEY",
+        "CLAUDE_MODEL",
+    },
 }
 
 
@@ -233,3 +246,18 @@ def test_required_secrets_fail_clearly_when_missing() -> None:
     for name, keys in required.items():
         for key in keys:
             assert f"${{{key}:?" in services[name], (name, key)
+
+
+def test_agent_model_setting_never_passes_an_empty_value() -> None:
+    """CLAUDE_MODEL unset in .env must give the code's own default, not an empty string."""
+    text = compose_services()["agent"]
+    match = re.search(
+        r'^      CLAUDE_MODEL: "\$\{CLAUDE_MODEL:-([^}]+)\}"', text, re.MULTILINE
+    )
+    assert match is not None, "CLAUDE_MODEL needs a non-empty default"
+    source = (ROOT / "services/agent/src/lifesci_agent/baseline.py").read_text(
+        encoding="utf-8"
+    )
+    default = re.search(r'^DEFAULT_MODEL = "([^"]+)"', source, re.MULTILINE)
+    assert default is not None
+    assert match.group(1) == default.group(1)

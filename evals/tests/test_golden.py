@@ -66,8 +66,16 @@ def test_valid_question() -> None:
         {"should_abstain": True},
         {"expected": []},
     ],
-    ids=["category", "id", "pmcid", "empty-quote", "extra", "notes", "abstain-with-quote",
-         "answerable-without-quote"],
+    ids=[
+        "category",
+        "id",
+        "pmcid",
+        "empty-quote",
+        "extra",
+        "notes",
+        "abstain-with-quote",
+        "answerable-without-quote",
+    ],
 )
 def test_invalid_questions(changes: dict[str, Any]) -> None:
     with pytest.raises(ValidationError):
@@ -80,7 +88,9 @@ def test_abstaining_question_has_no_quotes() -> None:
 
 def test_load_golden_reads_lines_and_names_the_bad_one(tmp_path: Path) -> None:
     path = tmp_path / "g.jsonl"
-    path.write_text(json.dumps(question()) + "\n" + json.dumps(question(id="bad id")) + "\n")
+    path.write_text(
+        json.dumps(question()) + "\n" + json.dumps(question(id="bad id")) + "\n"
+    )
     with pytest.raises(ValueError, match=r"g\.jsonl, line 2"):
         load_golden(path)
     path.write_text(json.dumps(question()) + "\n", encoding="utf-8")
@@ -110,7 +120,10 @@ def test_a_plain_quote_has_no_problems() -> None:
 
 def test_parse_filter() -> None:
     notes = "filter: study_type=safety_adverse_event; year>=2025. Other text."
-    assert parse_filter(notes) == [("study_type", "=", "safety_adverse_event"), ("year", ">=", "2025")]
+    assert parse_filter(notes) == [
+        ("study_type", "=", "safety_adverse_event"),
+        ("year", ">=", "2025"),
+    ]
     assert parse_filter("no filter here") == []
 
 
@@ -124,7 +137,11 @@ def test_parse_filter_rejects_unknown_conditions() -> None:
     [(2023, "a", True), (2022, "a", False), (2024, "b", False), (2018, "a", False)],
 )
 def test_satisfies(year: int, study_type: str, expected: bool) -> None:
-    conditions = [("study_type", "=", "a"), ("year", ">=", "2023"), ("year", "<=", "2024")]
+    conditions = [
+        ("study_type", "=", "a"),
+        ("year", ">=", "2023"),
+        ("year", "<=", "2024"),
+    ]
     assert satisfies({"year": year, "study_type": study_type}, conditions) is expected
 
 
@@ -147,7 +164,9 @@ def test_golden_mix_matches_the_plan(golden: list[GoldenQuestion]) -> None:
     assert Counter(q.category for q in golden) == EXPECTED_MIX
 
 
-def test_golden_ids_are_unique_and_match_their_category(golden: list[GoldenQuestion]) -> None:
+def test_golden_ids_are_unique_and_match_their_category(
+    golden: list[GoldenQuestion],
+) -> None:
     assert len({q.id for q in golden}) == len(golden)
     assert all(q.id.startswith(f"{q.category.value}-") for q in golden)
 
@@ -183,7 +202,9 @@ def test_at_least_two_filtered_questions_cover_systematic_reviews(
 ) -> None:
     review_filter = ("study_type", "=", "systematic_review_meta_analysis")
     n = sum(
-        review_filter in parse_filter(q.notes) for q in golden if q.category is Category.FILTERED
+        review_filter in parse_filter(q.notes)
+        for q in golden
+        if q.category is Category.FILTERED
     )
     assert n >= 2
 
@@ -195,7 +216,9 @@ def test_outcome_facts_come_from_the_quotes(golden: list[GoldenQuestion]) -> Non
         assert all(fact in quotes for fact in q.must_mention), q.id
 
 
-def test_every_quote_is_plain_text_of_a_reasonable_length(golden: list[GoldenQuestion]) -> None:
+def test_every_quote_is_plain_text_of_a_reasonable_length(
+    golden: list[GoldenQuestion],
+) -> None:
     for q in golden:
         for e in q.expected:
             assert quote_problems(e.quote) == [], (q.id, e.pmcid)
@@ -203,9 +226,27 @@ def test_every_quote_is_plain_text_of_a_reasonable_length(golden: list[GoldenQue
 
 # ---- the quotes against the downloaded papers (needs `python -m ingestion.fetch`)
 
+
+def has_any_papers(raw: Path) -> bool:
+    """True when the folder holds at least one paper. Then a missing paper is a failure, not a skip."""
+    return raw.is_dir() and any(raw.glob("*.xml"))
+
+
+def test_the_corpus_tests_skip_only_when_no_papers_exist(tmp_path: Path) -> None:
+    assert not has_any_papers(tmp_path / "absent")
+    assert not has_any_papers(tmp_path)  # no files
+    (tmp_path / "checksums.json").write_text("{}", encoding="utf-8")
+    assert not has_any_papers(tmp_path)  # a checksum file alone is not a paper
+    (tmp_path / "PMC1.xml").write_text("<article/>", encoding="utf-8")
+    assert has_any_papers(
+        tmp_path
+    )  # some papers: the tests run, and a missing one fails
+
+
+# Skipped only when there are no papers at all. With some papers present, a missing one must fail.
 needs_corpus = pytest.mark.skipif(
-    not (RAW / "checksums.json").exists(),
-    reason="data/raw is not downloaded; run `uv run python -m ingestion.fetch` first",
+    not has_any_papers(RAW),
+    reason="data/raw has no papers; run `uv run python -m ingestion.fetch` first",
 )
 
 
@@ -223,5 +264,10 @@ def test_every_quote_appears_exactly_in_its_paper(golden: list[GoldenQuestion]) 
         pmcid: (RAW / f"{pmcid}.xml").read_text(encoding="utf-8")
         for pmcid in {e.pmcid for q in golden for e in q.expected}
     }
-    missing = [(q.id, e.pmcid) for q in golden for e in q.expected if e.quote not in xml[e.pmcid]]
+    missing = [
+        (q.id, e.pmcid)
+        for q in golden
+        for e in q.expected
+        if e.quote not in xml[e.pmcid]
+    ]
     assert missing == []

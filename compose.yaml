@@ -73,6 +73,8 @@ services:
       # The read-only lifesci_mcp role (not the owner), used only by baseline mode, which searches
       # the database and embeds the question itself. The entrypoint rewrites its host to DB_HOST.
       DATABASE_URL: "${MCP_DATABASE_URL:?Set MCP_DATABASE_URL in .env, see .env.example}"
+      # Claude model for both modes. Unset in .env: the code's own default (kept equal by a test).
+      CLAUDE_MODEL: "${CLAUDE_MODEL:-claude-sonnet-5-5}"
       # Baseline mode embeds the question through Vertex AI (the ADC mount above).
       GCP_PROJECT_ID: "${GCP_PROJECT_ID:?Set GCP_PROJECT_ID in .env, see .env.example}"
       EMBED_MODEL: "${EMBED_MODEL:-}"
