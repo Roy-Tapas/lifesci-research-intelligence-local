@@ -4,11 +4,9 @@
 
 LifeSci answers questions about GLP-1 and metabolic disease research from a small set of open-access trial papers, and shows the exact passage behind each citation.
 
-Answers are checked by code, not only by prompts. If the citation checks fail, the answer is blocked instead of shown.
-
-An agent does the research. One Claude subagent searches the papers, and another reviews the draft.
-
-It is measured against a simpler baseline. On 10 test questions, the agent answered 7 of 7 answerable ones correctly and the baseline answered 2 of 7. Both are weak at declining questions the papers can't answer.
+- **Answers are checked by code, not only by prompts.** If the citation checks fail, the answer is blocked instead of shown.
+- **An agent does the research.** One Claude subagent searches the papers, and another reviews the draft.
+- **It is measured against a simpler baseline.** On 10 test questions, the agent answered 7 of 7 answerable ones correctly and the baseline, even with one retry, answered 2 of 7. Both are weak at declining questions the papers can't answer.
 
 This repository is the local version, which runs with Docker Compose. User identity and the safety screening gates are local stand-ins. A Google Cloud deployment is in progress.
 
