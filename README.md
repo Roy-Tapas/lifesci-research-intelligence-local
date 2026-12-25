@@ -2,17 +2,15 @@
 
 > **Research use only. Not medical advice.** See [DISCLAIMER.md](DISCLAIMER.md).
 
-A cited-evidence assistant for GLP-1 and metabolic disease research. You ask a question; it searches a
-small corpus of open-access (CC BY) trial papers, answers in a few paragraphs, and backs its claims
-with `[P<id>]` tags, each backed by a verbatim quote from the passage it cites. The controls (gates G1 to
-G7, including quotas and the citation checks) are enforced in application code, not in prompts. An
-answer is blocked, not shown, when its citation checks fail (gate G6): a cited passage was not
-retrieved, a quote is not a verbatim excerpt of at least 40 characters and 6 words, the tags and the
-citations do not match, or a number in a tagged sentence is not in its quote. The model may also abstain
-when it finds no evidence. The input and output screening gates, G5 and G7, are local stand-ins that
-only match a fixed marker text: they are not a content filter until the cloud deployment replaces them
-with Model Armor. This repository is Part A: the local system, a Gradio UI, a FastAPI API, a Claude agent with research and review subagents, an MCP
-retrieval service and Postgres with pgvector, all run with `docker compose`.
+LifeSci answers questions about GLP-1 and metabolic disease research from a small set of open-access trial papers, and shows the exact passage behind each citation.
+
+Answers are checked by code, not only by prompts. If the citation checks fail, the answer is blocked instead of shown.
+
+An agent does the research. One Claude subagent searches the papers, and another reviews the draft.
+
+It is measured against a simpler baseline. On 10 test questions, the agent answered 7 of 7 answerable ones correctly and the baseline answered 2 of 7. Both are weak at declining questions the papers can't answer.
+
+This repository is the local version, which runs with Docker Compose. User identity and the safety screening gates are local stand-ins. A Google Cloud deployment is in progress.
 
 ![The LifeSci Research Intelligence web app: a question about semaglutide weight loss at two years, a cited answer with [P132] and [P139] tags in the chat, and the Status panel listing the search, review and reading steps with their timings](docs/images/app-screenshot.png)
 
@@ -41,6 +39,25 @@ Google for the embedding (agentic mode reaches both only through the MCP service
 semantic ranker is off by default, and neither the MCP service nor baseline mode calls it; only the
 retrieval evaluation turns it on (`RERANK=on`). Boundaries and decisions are in the
 [ADRs](#documentation).
+
+## How answers are checked
+
+Every answer has `[P<id>]` tags, each backed by a verbatim quote from the passage it cites. The controls
+(gates G1 to G7, including quotas and the citation checks) are enforced in application code, not in
+prompts.
+
+An answer is blocked, not shown, when its citation checks fail (gate G6). There are four reasons:
+
+- a cited passage was not retrieved;
+- a quote is not a verbatim excerpt of at least 40 characters and 6 words;
+- the tags and the citations do not match;
+- a number in a tagged sentence is not in its quote.
+
+The model may also abstain when it finds no evidence.
+
+The input and output screening gates, G5 and G7, are local stand-ins that only match a fixed marker
+text. They are not a content filter until the cloud deployment replaces them with Model Armor. This
+repository is Part A, the local system.
 
 ## Results
 
