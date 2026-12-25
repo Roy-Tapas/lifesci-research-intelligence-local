@@ -23,7 +23,8 @@ Step 5.6 runs every service in a container: `db` (already there), `mcp`, `agent`
 | Copy only each service's own folders | Smaller images | uv needs every workspace member's `pyproject.toml`; resource paths need care |
 | Non-editable install into site-packages | Smaller, conventional | Breaks the source-relative paths above |
 | ADC copied or baked into an image | No mount needed | A user credential in an image layer |
-| `env_file` for every service | Simple | Every service sees the whole `.env` |
+| `env_file` for every service (first version) | Simple | Every service sees the whole `.env`, including values it does not use |
+| Each service lists only the variables it reads (chosen) | Least privilege; a missing secret fails at start-up | A new setting needs a line in `compose.yaml` |
 
 ## Decision
 
@@ -33,7 +34,9 @@ Step 5.6 runs every service in a container: `db` (already there), `mcp`, `agent`
 
 **Compose.** `mcp` waits for `db`, `agent` for `mcp`, `api` for `db` and `agent`, `ui` for `api`, each on a health check (`/healthz` for mcp, agent and api, which are unauthenticated and touch no data; `/` for the UI). `MCP_URL`, `AGENT_URL` and `API_URL` use service names; the API's `DATABASE_URL` is built in compose from `POSTGRES_PASSWORD`, because `env_file` does not expand `${...}`. `API_LOCAL_IDENTITY=1` is set only on `api`, in `compose.yaml`. Only the UI (7860) and API (8000) are published, on 127.0.0.1; MCP and the agent are reachable only inside the compose network, since the agent has no authentication of its own. `ingestion` is in the `ingest` profile and is run on demand.
 
-**Credentials.** `.env` reaches `mcp`, `agent`, `api` and `ingestion` through `env_file`; the UI gets none. The ADC file is bind-mounted read-only at `/gcloud/adc.json` with `GOOGLE_APPLICATION_CREDENTIALS=/gcloud/adc.json` on `api`, `agent`, `mcp` and `ingestion` only, from `${APPDATA}/gcloud/application_default_credentials.json`.
+**Credentials.** `mcp`, `agent`, `api` and `ui` have no `env_file`. Each lists only the variables its code reads, and required secrets use `${NAME:?message}` so a missing one stops `docker compose up` with a clear message. `mcp` gets `MCP_DATABASE_URL`, `MCP_TOKEN`, `GCP_PROJECT_ID` and `EMBED_*`, not the owner `DATABASE_URL`, `POSTGRES_PASSWORD` or `ANTHROPIC_API_KEY`. `api` gets `DATABASE_URL` (built from `POSTGRES_PASSWORD` in compose, which is not passed on by itself) and its `API_*` settings, not `MCP_DATABASE_URL` or `MCP_TOKEN`. The UI gets no secret. `agent` gets `ANTHROPIC_API_KEY`, `MCP_TOKEN` and `MCP_URL`, but never `POSTGRES_PASSWORD`, the owner URL or a variable named `MCP_DATABASE_URL`. Only `ingestion`, a one-shot job, still uses `env_file`. `deploy/tests/test_deploy_files.py` fails if a service gets a variable outside its list.
+
+**Baseline mode keeps read-only database access.** Baseline mode runs inside the agent service: it searches Postgres and embeds the question through Vertex AI itself, using `retrieval.migrate.database_url()`, which reads `DATABASE_URL`. So the agent gets `DATABASE_URL` set from `${MCP_DATABASE_URL}`, the read-only `lifesci_mcp` role (it cannot write and cannot read the `app` schema), plus the ADC mount, `GCP_PROJECT_ID` and `EMBED_*`. The agent never holds the owner credentials. The remaining exposure is that a compromised agent process could read the knowledge schema directly, not only through the MCP tools. Removing it means moving baseline retrieval behind the MCP search tool (backlog item 28, due before the Cloud Run deployment). The ADC file is bind-mounted read-only at `/gcloud/adc.json` with `GOOGLE_APPLICATION_CREDENTIALS=/gcloud/adc.json` on `api`, `agent`, `mcp` and `ingestion` only, from `${APPDATA}/gcloud/application_default_credentials.json`.
 
 ## Consequences
 
@@ -47,7 +50,8 @@ Step 5.6 runs every service in a container: `db` (already there), `mcp`, `agent`
 
 - Every image holds the whole repository source.
 - The compose file works on Windows only as written, because of `${APPDATA}`.
-- `env_file` gives each of the four services the whole `.env`, including values it does not use.
+- `ingestion` still gets the whole `.env` through `env_file`.
+- The agent keeps read-only database access and ADC for baseline mode (see above).
 - The `ingestion` console script in `ingestion/__init__.py` is a stub; the job runs `python -m ingestion.pipeline`.
 
 ### Risks

@@ -135,3 +135,101 @@ def test_raised_local_quotas_are_set_in_compose_for_the_api_only() -> None:
     assert 'API_GLOBAL_DAILY_LIMIT: "200"' in services["api"]
     for name in SERVICES:  # never baked into an image
         assert "DAILY_LIMIT" not in dockerfile(name)
+
+
+# Variables each service may receive (ADR 0018). Anything else, including a whole env_file, fails.
+ALLOWED_ENV: dict[str, set[str]] = {
+    "mcp": {
+        "DB_HOST",
+        "GOOGLE_APPLICATION_CREDENTIALS",
+        "PORT",
+        "MCP_ALLOWED_HOSTS",
+        "MCP_DATABASE_URL",
+        "MCP_TOKEN",
+        "GCP_PROJECT_ID",
+        "EMBED_MODEL",
+        "EMBED_DIM",
+    },
+    "agent": {
+        "DB_HOST",
+        "GOOGLE_APPLICATION_CREDENTIALS",
+        "PORT",
+        "MCP_URL",
+        "ANTHROPIC_API_KEY",
+        "MCP_TOKEN",
+        "DATABASE_URL",  # the read-only lifesci_mcp role, for baseline mode
+        "GCP_PROJECT_ID",
+        "EMBED_MODEL",
+        "EMBED_DIM",
+    },
+    "api": {
+        "DB_HOST",
+        "GOOGLE_APPLICATION_CREDENTIALS",
+        "PORT",
+        "DATABASE_URL",
+        "AGENT_URL",
+        "API_LOCAL_IDENTITY",
+        "API_USER_DAILY_LIMIT",
+        "API_GLOBAL_DAILY_LIMIT",
+    },
+    "ui": {"PORT", "API_URL", "UI_LOCAL_USER"},
+}
+FORBIDDEN_ENV: dict[str, set[str]] = {
+    "mcp": {"DATABASE_URL", "POSTGRES_PASSWORD", "ANTHROPIC_API_KEY"},
+    "agent": {"POSTGRES_PASSWORD", "MCP_DATABASE_URL"},
+    "api": {"MCP_DATABASE_URL", "MCP_TOKEN", "POSTGRES_PASSWORD", "ANTHROPIC_API_KEY"},
+    "ui": {"DATABASE_URL", "MCP_DATABASE_URL", "MCP_TOKEN", "ANTHROPIC_API_KEY"},
+}
+
+
+def service_env_names(name: str) -> set[str]:
+    """Names set under `environment:`, plus those the shared adc_env block adds."""
+    text = compose_services()[name]
+    block = text.split("    environment:\n", 1)[1].split("\n    volumes:", 1)[0]
+    block = re.split(r"\n    (?:ports|depends_on|healthcheck):", block)[0]
+    names = set(re.findall(r"^      ([A-Z][A-Z0-9_]*):", block, flags=re.MULTILINE))
+    if "<<: *adc_env" in block:
+        head = (
+            (ROOT / "compose.yaml")
+            .read_text(encoding="utf-8")
+            .split("\nservices:\n", 1)[0]
+        )
+        shared = head.split("x-adc-env: &adc_env\n", 1)[1].split("\nx-adc-volume", 1)[0]
+        names |= set(re.findall(r"^  ([A-Z][A-Z0-9_]*):", shared, flags=re.MULTILINE))
+    return names
+
+
+def test_services_get_only_their_allowed_variables_and_no_env_file() -> None:
+    for name, allowed in ALLOWED_ENV.items():
+        text = re.sub(
+            r"(?m)^\s*#.*$", "", compose_services()[name]
+        )  # comments may name it
+        assert "env_file" not in text, name
+        names = service_env_names(name)
+        assert names <= allowed, (name, sorted(names - allowed))
+        assert not names & FORBIDDEN_ENV[name], name
+
+
+def test_agent_database_url_is_the_read_only_mcp_url() -> None:
+    text = compose_services()["agent"]
+    match = re.search(r"^      DATABASE_URL: \"([^\"]*)\"", text, flags=re.MULTILINE)
+    assert match is not None
+    assert match.group(1).startswith("${MCP_DATABASE_URL:?")
+    assert "POSTGRES_PASSWORD" not in re.sub(r"#.*", "", text)  # comments may name it
+
+
+def test_required_secrets_fail_clearly_when_missing() -> None:
+    services = compose_services()
+    required = {
+        "mcp": ("MCP_DATABASE_URL", "MCP_TOKEN", "GCP_PROJECT_ID"),
+        "agent": (
+            "ANTHROPIC_API_KEY",
+            "MCP_TOKEN",
+            "MCP_DATABASE_URL",
+            "GCP_PROJECT_ID",
+        ),
+        "api": ("POSTGRES_PASSWORD",),
+    }
+    for name, keys in required.items():
+        for key in keys:
+            assert f"${{{key}:?" in services[name], (name, key)

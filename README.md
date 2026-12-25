@@ -92,7 +92,9 @@ Edit `.env` (it is gitignored, never commit it) and set:
 | `MCP_DATABASE_URL` | replace `CHANGE_ME` in the URL with another random string (use hex, so it is URL-safe) |
 
 Leave the other keys as they are. `DATABASE_URL` picks up `POSTGRES_PASSWORD` by itself, and Compose
-points the containers at the `db` service, so `localhost` in these URLs is fine.
+points the containers at the `db` service, so `localhost` in these URLs is fine. Each container gets
+only the variables it needs (not the whole `.env`); the agent's baseline mode reads the database through
+the read-only role in `MCP_DATABASE_URL`, so the password step in step 4 matters for both.
 
 **2. Start the stack**
 

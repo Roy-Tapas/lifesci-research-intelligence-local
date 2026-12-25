@@ -39,10 +39,15 @@ services:
 
   mcp:
     build: { context: ., dockerfile: deploy/docker/mcp.Dockerfile }
-    env_file: .env
+    # No env_file (ADR 0018): only the names below. Not DATABASE_URL, POSTGRES_PASSWORD or ANTHROPIC_API_KEY.
     environment:
       <<: *adc_env
       PORT: "8001"
+      MCP_DATABASE_URL: "${MCP_DATABASE_URL:?Set MCP_DATABASE_URL in .env, see .env.example}"
+      MCP_TOKEN: "${MCP_TOKEN:?Set MCP_TOKEN in .env, see .env.example}"
+      GCP_PROJECT_ID: "${GCP_PROJECT_ID:?Set GCP_PROJECT_ID in .env, see .env.example}"
+      EMBED_MODEL: "${EMBED_MODEL:-}"
+      EMBED_DIM: "${EMBED_DIM:-}"
       # Accept this Host header; the MCP SDK's DNS-rebinding protection only knows localhost.
       MCP_ALLOWED_HOSTS: mcp:8001
     volumes: *adc_volume
@@ -58,11 +63,20 @@ services:
 
   agent:
     build: { context: ., dockerfile: deploy/docker/agent.Dockerfile }
-    env_file: .env
+    # No env_file (ADR 0018): only the names below. Not POSTGRES_PASSWORD, the owner URL or MCP_DATABASE_URL.
     environment:
       <<: *adc_env
       PORT: "8002"
       MCP_URL: http://mcp:8001/mcp
+      ANTHROPIC_API_KEY: "${ANTHROPIC_API_KEY:?Set ANTHROPIC_API_KEY in .env, see .env.example}"
+      MCP_TOKEN: "${MCP_TOKEN:?Set MCP_TOKEN in .env, see .env.example}"
+      # The read-only lifesci_mcp role (not the owner), used only by baseline mode, which searches
+      # the database and embeds the question itself. The entrypoint rewrites its host to DB_HOST.
+      DATABASE_URL: "${MCP_DATABASE_URL:?Set MCP_DATABASE_URL in .env, see .env.example}"
+      # Baseline mode embeds the question through Vertex AI (the ADC mount above).
+      GCP_PROJECT_ID: "${GCP_PROJECT_ID:?Set GCP_PROJECT_ID in .env, see .env.example}"
+      EMBED_MODEL: "${EMBED_MODEL:-}"
+      EMBED_DIM: "${EMBED_DIM:-}"
     volumes: *adc_volume
     depends_on:
       mcp: { condition: service_healthy }
@@ -76,11 +90,11 @@ services:
 
   api:
     build: { context: ., dockerfile: deploy/docker/api.Dockerfile }
-    env_file: .env
+    # No env_file (ADR 0018): only the names below. Not MCP_DATABASE_URL, MCP_TOKEN or POSTGRES_PASSWORD
+    # (the password is used here only to build DATABASE_URL, and is not passed on by itself).
     environment:
       <<: *adc_env
       PORT: "8000"
-      # compose reads POSTGRES_PASSWORD from .env; env_file would not expand ${...} itself.
       DATABASE_URL: postgresql://lifesci:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@db:5432/lifesci
       AGENT_URL: http://agent:8002
       # The local test identity of ADR 0005. Only here, never in an image.
