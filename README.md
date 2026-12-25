@@ -10,6 +10,10 @@ blocked or abstained rather than shown when the evidence does not support it. Th
 the local system, a Gradio UI, a FastAPI API, a Claude agent with research and review subagents, an MCP
 retrieval service and Postgres with pgvector, all run with `docker compose`.
 
+![The LifeSci Research Intelligence web app: a question about semaglutide weight loss at two years, a cited answer with [P132] and [P139] tags in the chat, and the Status panel listing the search, review and reading steps with their timings](docs/images/app-screenshot.png)
+
+*Agentic mode answering a question about the STEP 5 trial, with citations*
+
 ## Architecture
 
 ```mermaid
@@ -66,7 +70,8 @@ macOS are untested.
 
 You need:
 
-- Docker with Compose.
+- Docker with Compose, and ports 5432, 7860 and 8000 free on 127.0.0.1 (stop any local Postgres or other
+  stack first).
 - An Anthropic API key.
 - A Google Cloud project with the Vertex AI API enabled. Embeddings and the semantic ranker make small
   paid calls: one agent question cost $0.08 in testing, and loading the corpus makes about 50 embedding
@@ -111,7 +116,8 @@ step 4, so do not ask questions yet.
 docker compose --profile ingest run --rm ingestion python -m ingestion.fetch
 ```
 
-This prints nothing until it finishes. When Europe PMC is slow or returning HTTP 500/503 errors it can
+The first run also builds the ingestion image, so build output appears first; after that it prints
+nothing until it finishes (about 50 minutes in the second clean-clone test, with no failures). When Europe PMC is slow or returning HTTP 500/503 errors it can
 take over an hour (it did in testing). If it ends with `Failed to download: <n>` and a non-zero
 exit code, run the same command again: it keeps the files it already has and fetches only the rest.
 A line such as `Changed upstream since last recorded: 3` is informational: Europe PMC updated a paper
@@ -124,7 +130,7 @@ docker compose --profile ingest run --rm ingestion
 docker compose --profile ingest run --rm ingestion python -m retrieval.provision --apply
 ```
 
-The first command creates the database schema and loads the papers (about 800 passages, 30 seconds). The
+The first command creates the database schema and loads the papers (about 800 passages, about a minute). The
 passage count can differ slightly from the 794 in the results below, because the papers change upstream.
 The second sets the password of the read-only `lifesci_mcp` database role to the one in
 `MCP_DATABASE_URL`. Without it the MCP service cannot sign in and questions fail.
@@ -143,8 +149,9 @@ Notes:
   ([ADR 0005](docs/adr/0005-user-identity-propagation.md)). Do not expose this stack to a network.
 - Model Armor screening (G5, G7) is a local stub until Part B. Per-user and global daily quotas are set
   higher than the code defaults in `compose.yaml` for local use.
-- Tests: `uv sync` then `uv run pytest -q` (no paid calls; the services are mocked). 988 passed and 1
-  skipped on a clean clone in about two minutes.
+- Tests: `uv sync` then `uv run pytest -q` (no paid calls; the services are mocked). With the stack up and
+  the papers loaded, 1002 passed and 1 skipped in about 6.5 minutes on a clean clone. Without the
+  papers and a database, the tests that need them are skipped (858 passed, 145 skipped).
 - To stop and wipe everything: `docker compose down -v`.
 
 ## Documentation
